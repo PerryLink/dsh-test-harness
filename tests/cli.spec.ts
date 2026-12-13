@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { EXIT, exitCodeFor, main } from '../src/cli.ts'
+import { EXIT, KIT_VERSION, exitCodeFor, main } from '../src/cli.ts'
 import { classifyTarget } from '../src/core/driver.ts'
 import {
   DriveResultSchema,
@@ -176,7 +176,7 @@ describe('run through the local adapter', () => {
     expect(result.stages.smoke.status).toBe('pass')
     expect(result.stages.uninstall.status).toBe('pass')
     expect(result.stages.cleanup).toMatchObject({ status: 'pass', quarantined: true, removed: true })
-    expect(result.run.pluginVersion).toBe('0.1.3')
+    expect(result.run.pluginVersion).toBe(KIT_VERSION)
     expect(result.isolation.hostHomeTouched).toBe(false)
   })
 

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fixed: drop the stale `dsh.bundle.patch` declaration (`. /cordis.patch.yml` did not exist, was not in `files[]`, and made `dsh plugin add @perrylink/dsh-test-kit` fail before boot). The kit is a CLI/action package, not a DSH bundle.
+
 ## [0.1.3] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

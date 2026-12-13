@@ -343,6 +343,22 @@ CI é a checagem autoritativa de macOS.
 
 Apache-2.0. O `zod` empacotado é MIT; veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## O que ele não faz
+
+- Não testa a lógica, a saída ou o comportamento de negócio do plugin; apenas prova que o ciclo instalar → patch → boot sem credenciais → desinstalar → limpar aconteceu e registra a evidência.
+- Não julga qualidade, UX nem segurança — `pass` significa que o ciclo de vida foi verificado, não que o plugin seja bom.
+- Não toca um perfil real: cada execução usa seu próprio `DSH_HOME` temporário, cwd e store; o `~/.dsh` do host nunca é lido nem gravado.
+- Não publica, não cria tag nem envia nada: o registro congelado e o par Markdown/JUnit ficam na sua máquina (ou nos outputs da Action).
+- Não repassa credenciais de forma implícita: a etapa de smoke fica sem credenciais, a menos que `--forward-env` nomeie um valor explicitamente.
+
+## Tabela de capacidades
+
+| O que você pergunta | O que ele verifica | O que ele não julga |
+|---|---|---|
+| Este plugin instala e inicializa fora do DSH? | Instala o alvo em um perfil descartável, confere a camada de patch no dump-config, roda um boot headless sem credenciais, depois desinstala e limpa | Se os recursos do plugin realmente funcionam, ou se a saída dele está correta |
+| Este registro merece um pass? | Recalcula o `verdict` a partir das etapas registradas; JSON desconhecido ou inválido é rejeitado e `fail`/`partial`/`unknown` saem com código diferente de zero | A alegação do próprio registro quando contradiz a evidência das etapas — ele recalcula em vez de confiar |
+| O que a execução deixou para trás? | A escada de quarentena → exclusão dos temporários próprios, a asserção de isolamento do home do host e a sanitização de segredos/caminhos temporários em cada string do relatório | Se as dependências do alvo são seguras ou se a licença é aceitável |
+
 ## Compatibilidade
 
 - DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)

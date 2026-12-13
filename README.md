@@ -350,6 +350,22 @@ authoritative macOS check.
 
 Apache-2.0. The bundled `zod` is MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## What it does not do
+
+- It does not test the plugin's own logic, output, or business behavior; it only proves that the install → patch → keyless boot → uninstall → cleanup lifecycle happened and records the evidence.
+- It does not judge quality, UX, or security — `pass` means the lifecycle was verified, not that the plugin is good.
+- It does not touch a real profile: every run uses an owned throwaway `DSH_HOME`, cwd and store, and the host `~/.dsh` is never read or written.
+- It does not publish, tag, or upload anything: the frozen record and the Markdown/JUnit pair stay on your machine (or in the Action's outputs).
+- It does not forward credentials implicitly: the smoke stage is keyless unless `--forward-env` names a value explicitly.
+
+## Capability table
+
+| You ask | What it checks | What it does not judge |
+|---|---|---|
+| Will this plugin install and boot outside DSH? | Installs the target into a throwaway profile, verifies the dumped-config patch layer, runs one keyless headless boot, then uninstalls and cleans up | Whether the plugin's features actually work, or whether its output is correct |
+| Does this record deserve a pass? | Recomputes `verdict` from the recorded stages; unknown or invalid JSON is rejected and `fail`/`partial`/`unknown` exit non-zero | The record's own claim when it contradicts the stage evidence — it recomputes instead of trusting |
+| What did the run leave behind? | The owned-temp quarantine → delete ladder, the host-home isolation assertion, and secret/temp-path sanitization on every report string | Whether the target's dependencies are secure or its license is acceptable |
+
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）

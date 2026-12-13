@@ -346,6 +346,22 @@ repositorio contra el `dsh` con guion y afirma un veredicto `pass`. El job
 
 Apache-2.0. El `zod` empaquetado es MIT; ver [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+## Lo que no hace
+
+- No prueba la lógica, la salida ni el comportamiento de negocio del plugin; solo demuestra que ocurrió el ciclo install → patch → arranque sin credenciales → desinstalación → limpieza y deja la evidencia registrada.
+- No juzga la calidad, la UX ni la seguridad: `pass` significa que el ciclo de vida quedó verificado, no que el plugin sea bueno.
+- No toca un perfil real: cada ejecución usa su propio `DSH_HOME` temporal, cwd y store; el `~/.dsh` del host nunca se lee ni se escribe.
+- No publica, no etiqueta ni sube nada: el registro congelado y el par Markdown/JUnit se quedan en tu máquina (o en los outputs de la Action).
+- No reenvía credenciales de forma implícita: la etapa de smoke va sin credenciales salvo que `--forward-env` nombre un valor explícitamente.
+
+## Tabla de capacidades
+
+| Lo que preguntas | Qué comprueba | Qué no juzga |
+|---|---|---|
+| ¿Este plugin se instala y arranca fuera de DSH? | Instala el objetivo en un perfil desechable, verifica la capa de patch en el dump-config, ejecuta un arranque headless sin credenciales y después desinstala y limpia | Si las funciones del plugin realmente operan, o si su salida es correcta |
+| ¿Este registro merece un pass? | Recalcula el `verdict` a partir de las etapas registradas; el JSON desconocido o inválido se rechaza y `fail`/`partial`/`unknown` salen con código distinto de cero | La afirmación del propio registro cuando contradice la evidencia de las etapas: recalcula en vez de confiar |
+| ¿Qué dejó la ejecución detrás? | La escalera de cuarentena → borrado de los temporales propios, la aserción de aislamiento del home del host y la sanitización de secretos/rutas temporales en cada cadena del informe | Si las dependencias del objetivo son seguras o si su licencia es aceptable |
+
 ## Compatibilidad
 
 - DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado el 2026-12-13)

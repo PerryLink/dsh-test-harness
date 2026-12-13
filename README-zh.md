@@ -282,6 +282,22 @@ node lib/cli.js render --input /tmp/out.json --out-dir /tmp/reports
 
 Apache-2.0。内联的 `zod` 是 MIT；见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
+## 它不做什么
+
+- 不测试插件自身的逻辑、输出或业务行为；它只证明「安装 → 应用 patch → 无凭据启动 → 卸载 → 清理」这条生命周期确实发生过，并留下证据。
+- 不评判质量、UX 或安全性——`pass` 只表示生命周期已验证，不表示插件好用。
+- 不碰真实 profile：每次运行都使用自有的临时 `DSH_HOME`、cwd 与 store，宿主 `~/.dsh` 从不读取或写入。
+- 不发布、不打 tag、不上传任何东西：冻结记录与 Markdown/JUnit 报告留在本机（或 Action 的 outputs）。
+- 不隐式转发凭据：除非用 `--forward-env` 显式指定，冒烟阶段始终无凭据。
+
+## 能力表
+
+| 你会问 | 它检查什么 | 它不判断什么 |
+|---|---|---|
+| 这个插件离开 DSH 还能装上并启动吗？ | 把目标装进一次性 profile，核对 dump-config 里的 patch 层，跑一次无凭据无头启动，然后卸载并清理 | 插件功能是否真的可用，或它的输出是否正确 |
+| 这条记录配得上 pass 吗？ | 从记录的各阶段重新折叠 `verdict`；未知或非法 JSON 会被拒收，`fail`/`partial`/`unknown` 均以非零码退出 | 记录自己的声明——当它与阶段证据矛盾时，重算而不采信 |
+| 这次运行留下了什么？ | 自有临时目录的隔离→删除阶梯、宿主 home 隔离断言，以及对每条报告字符串做密钥/临时路径脱敏 | 目标的依赖是否安全，或许可证是否可接受 |
+
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）

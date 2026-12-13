@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-13
+
+### Changed
+
+- README language filenames switched from `README.<lang>.md` to `README-<lang>.md` so the npm package page selects `README.md` (npm takes the alphabetically last `README*` file). Five-language switch links, `package.json#files`, and packaging checks were updated accordingly. No code/API change.
+
 ## [0.1.4] - 2026-12-13
 
 - Fixed: drop the stale `dsh.bundle.patch` declaration (`. /cordis.patch.yml` did not exist, was not in `files[]`, and made `dsh plugin add @perrylink/dsh-test-kit` fail before boot). The kit is a CLI/action package, not a DSH bundle.

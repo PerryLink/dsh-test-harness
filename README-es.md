@@ -365,7 +365,7 @@ Apache-2.0. El `zod` empaquetado es MIT; ver [THIRD_PARTY_NOTICES.md](THIRD_PART
 ## Compatibilidad
 
 - DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado el 2026-12-13)
-- Requisitos de Node y runtime: ver `package.json#engines`; contrato del host en `docs/compatibility.md`
+- Requisitos de Node y runtime: ver `package.json#engines`
 
 
 ## Familia y agradecimientos

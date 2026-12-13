@@ -301,7 +301,7 @@ Apache-2.0。内联的 `zod` 是 MIT；见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
-- Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`
+- Node 与运行时要求：见 `package.json#engines`
 
 
 ## 家族与致谢

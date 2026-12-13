@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: refresh the stale npm/publish status in all five READMEs (npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.10`; the GitHub Release `v0.1.10` is published) and add the "current version" line (`0.1.10`). No code/API change.
+
 ## [0.1.10] - 2026-12-13
 
 ### Changed

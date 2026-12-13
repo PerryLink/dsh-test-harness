@@ -6,6 +6,8 @@
 
 # dsh-test-kit
 
+Versão atual `0.1.10`.
+
 **Rode a checagem de instalação e arranque de um plugin do DeepSeek Harness fora do DeepSeek Harness.**
 
 *Instalar → provar o patch → arrancar sem credenciais → desinstalar → limpar num `DSH_HOME` descartável, com o registro congelado `dsh-test-drive/v1` e os relatórios Markdown/JUnit como a única saída que conta.*
@@ -56,8 +58,9 @@ a instalação do perfil descartável.
 
 - **Fonte da verdade:** este repositório. O pacote foi extraído do monorepo
   `dsh-test-drive` para uma árvore autocontida `src/` + `src/core/`.
-- **npm:** ainda não publicado por este repositório. A publicação é feita pelo
-  dono; até lá, compile a partir do código ou use a GitHub Action.
+- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.10` local;
+  a GitHub Release `v0.1.10` já está publicada. Até a próxima publicação no npm,
+  compile a partir do código ou use a GitHub Action.
 - **Schema:** congelado em `schema: "dsh-test-drive/v1"`. O kit não adiciona
   campos, então scorers e dashboards existentes continuam funcionando.
 - **macOS:** verificado em CI hospedado no GitHub (`macos-latest`, Node 24). A
@@ -75,7 +78,7 @@ a instalação do perfil descartável.
 
 ## Instalação
 
-Quando o dono publicar o pacote:
+Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.10`):
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -205,7 +208,8 @@ renderizado como sucesso.
 
 ## GitHub Action
 
-A action mora na raiz do repositório; referencie `@main` até existir uma tag de release:
+A action mora na raiz do repositório; referencie `@main`, ou fixe a tag publicada
+`v0.1.10` para CI reproduzível:
 
 ```yaml
 name: test-drive
@@ -336,7 +340,7 @@ CI é a checagem autoritativa de macOS.
   entradas JS são lançadas via `node`.
 - `--dsh npm:<pkg>@<version>` usa `npm exec --package=… -- dsh`; o npm precisa ser
   resolvível como entrada JS (o adaptador localiza o `npm-cli.js`).
-- Este repositório ainda não cria git tag nem release no npm.
+- A GitHub Release `v0.1.10` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
 
 ## Licença
 

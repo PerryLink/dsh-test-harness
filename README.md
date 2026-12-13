@@ -8,6 +8,8 @@
 
 # dsh-test-kit
 
+Current version `0.1.10`.
+
 **Run a DeepSeek Harness plugin's install-and-smoke check outside DeepSeek Harness.**
 
 *Install → patch proof → keyless boot → uninstall → cleanup in a throwaway `DSH_HOME`, with the frozen `dsh-test-drive/v1` record and the Markdown/JUnit reports as the only output that counts.*
@@ -58,8 +60,9 @@ throwaway profile's install.
 
 - **Source of truth:** this repository. The package was extracted from the
   `dsh-test-drive` monorepo into a self-contained `src/` + `src/core/` tree.
-- **npm:** not published by this repository yet. Publication is handled by the
-  owner; until then, build from source or use the GitHub Action.
+- **npm:** npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.10`;
+  the GitHub Release `v0.1.10` is published. Until the next npm publish, build
+  from source or use the GitHub Action.
 - **Schema:** frozen at `schema: "dsh-test-drive/v1"`. The kit does not add
   fields, so existing scorers and dashboards keep working.
 - **macOS:** verified in GitHub-hosted CI (`macos-latest`, Node 24). The
@@ -77,7 +80,7 @@ throwaway profile's install.
 
 ## Install
 
-Once the owner publishes the package:
+From npm (npm `latest` is `0.1.0` as of 2026-12-14; the local source is `0.1.10`):
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -206,8 +209,8 @@ rendered as a success.
 
 ## GitHub Action
 
-The action lives at the repository root; reference `@main` until a release tag
-exists:
+The action lives at the repository root; reference `@main`, or pin the released
+tag `v0.1.10` for reproducible CI:
 
 ```yaml
 name: test-drive
@@ -343,7 +346,7 @@ authoritative macOS check.
   launched through `node`.
 - `--dsh npm:<pkg>@<version>` uses `npm exec --package=… -- dsh`; npm must be
   resolvable as a JS entry (the adapter locates `npm-cli.js`).
-- No git tag or npm release is created by this repository yet.
+- The GitHub Release `v0.1.10` is published; npm `latest` is still `0.1.0` as of 2026-12-14.
 
 ## License
 

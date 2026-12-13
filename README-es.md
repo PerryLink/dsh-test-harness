@@ -6,6 +6,8 @@
 
 # dsh-test-kit
 
+Versión actual `0.1.10`.
+
 **Ejecuta la comprobación de instalación y arranque de un plugin de DeepSeek Harness fuera de DeepSeek Harness.**
 
 *Instalar → probar el parche → arrancar sin credenciales → desinstalar → limpiar en un `DSH_HOME` desechable, con el registro congelado `dsh-test-drive/v1` y los informes Markdown/JUnit como única salida que cuenta.*
@@ -56,8 +58,9 @@ acceso de red para la instalación del perfil desechable.
 
 - **Fuente de verdad:** este repositorio. El paquete se extrajo del monorepo
   `dsh-test-drive` a un árbol autocontenido `src/` + `src/core/`.
-- **npm:** todavía no lo publica este repositorio. La publicación la gestiona el
-  propietario; hasta entonces, compila desde el código o usa la GitHub Action.
+- **npm:** el `latest` de npm es `0.1.0` al 2026-12-14, por detrás del `0.1.10` local;
+  la GitHub Release `v0.1.10` ya está publicada. Hasta la próxima publicación en npm,
+  compila desde el código o usa la GitHub Action.
 - **Schema:** congelado en `schema: "dsh-test-drive/v1"`. El kit no añade campos,
   así que los scorers y dashboards existentes siguen funcionando.
 - **macOS:** verificado en CI alojado en GitHub (`macos-latest`, Node 24). La
@@ -76,7 +79,7 @@ acceso de red para la instalación del perfil desechable.
 
 ## Instalación
 
-Cuando el propietario publique el paquete:
+Desde npm (el `latest` de npm es `0.1.0` al 2026-12-14; el código local es `0.1.10`):
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -206,8 +209,8 @@ renderiza como éxito.
 
 ## GitHub Action
 
-La action vive en la raíz del repositorio; referencia `@main` hasta que exista un
-tag de release:
+La action vive en la raíz del repositorio; referencia `@main`, o fija la etiqueta
+publicada `v0.1.10` para una CI reproducible:
 
 ```yaml
 name: test-drive
@@ -339,7 +342,7 @@ repositorio contra el `dsh` con guion y afirma un veredicto `pass`. El job
   entradas JS se lanzan a través de `node`.
 - `--dsh npm:<pkg>@<version>` usa `npm exec --package=… -- dsh`; npm debe poder
   resolverse como entrada JS (el adaptador localiza `npm-cli.js`).
-- Este repositorio todavía no crea ni un git tag ni un release de npm.
+- La GitHub Release `v0.1.10` ya está publicada; el `latest` de npm sigue en `0.1.0` al 2026-12-14.
 
 ## Licencia
 

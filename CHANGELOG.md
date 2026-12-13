@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-13
+
 - Fixed: drop the stale `dsh.bundle.patch` declaration (`. /cordis.patch.yml` did not exist, was not in `files[]`, and made `dsh plugin add @perrylink/dsh-test-kit` fail before boot). The kit is a CLI/action package, not a DSH bundle.
 
 ## [0.1.3] - 2026-12-12

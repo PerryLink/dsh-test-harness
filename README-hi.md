@@ -292,6 +292,8 @@ tests/                     CLI + subprocess specs and the scripted fake dsh
 
 ![dsh-test-kit: रिपॉज़िटरी में शामिल स्क्रिप्टेड dsh फ़िक्स्चर के साथ एक असली टेस्ट ड्राइव — install, config, smoke, uninstall और cleanup सभी पास, फ़्रोज़न रिकॉर्ड लिखा गया, और render ने Markdown + JUnit की जोड़ी बनाई](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
 
+*इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
+
 *एनिमेटेड: CLI का असली आउटपुट — पहले `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs`, फिर `render` (2026-11-21 को दोबारा चलाया गया)। यहाँ `dsh` रिपॉज़िटरी में शामिल स्क्रिप्टेड फ़िक्स्चर है, इसलिए पूरा run → रिकॉर्ड → रिपोर्ट चक्र बिना नेटवर्क इंस्टॉल और बिना DSH होस्ट के भी असली है; असली लक्ष्य के लिए वही कमांड `--dsh /path/to/dsh` के साथ चलती है।*
 
 ```sh

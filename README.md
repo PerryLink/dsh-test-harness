@@ -298,6 +298,8 @@ with plain Node.
 
 ![dsh-test-kit: a real test-drive run against the committed scripted dsh fixture — install, config, smoke, uninstall and cleanup all pass, the frozen record is written, and render emits the Markdown + JUnit pair](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the CLI's own output for `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs` followed by `render` (re-run 2026-11-21). The `dsh` here is the committed scripted fixture, so the full run → record → render loop is real without a network install or a DSH host; a real target uses the same command with `--dsh /path/to/dsh`.*
 
 ```sh

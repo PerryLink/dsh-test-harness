@@ -294,7 +294,7 @@ arrancar con Node a secas.
 
 ## Desarrollo
 
-![dsh-test-kit: una ejecución real de test drive contra el fixture dsh con guion incluido en el repo — install, config, smoke, uninstall y cleanup pasan, se escribe el registro congelado y render emite el par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
+![dsh-test-kit: una mockup ilustrativo (salida real renderizada) de test drive contra el fixture dsh con guion incluido en el repo — install, config, smoke, uninstall y cleanup pasan, se escribe el registro congelado y render emite el par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
 
 *Animado: la salida real del CLI para `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs` seguida de `render` (re-ejecutado el 2026-11-21). El `dsh` aquí es el fixture con guion incluido en el repo, así que el ciclo completo run → registro → informes es real sin instalación de red ni host de DSH; un objetivo real usa el mismo comando con `--dsh /ruta/a/dsh`.*
 

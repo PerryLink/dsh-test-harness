@@ -291,7 +291,7 @@ inicia processos. É isso que torna o `dsh-test-kit run` iniciável com Node pur
 
 ## Desenvolvimento
 
-![dsh-test-kit: uma execução real de test drive contra o fixture dsh roteirizado que vem no repositório — install, config, smoke, uninstall e cleanup passam, o registro congelado é gravado e o render emite o par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
+![dsh-test-kit: uma mockup ilustrativo (saída real renderizada) de test drive contra o fixture dsh roteirizado que vem no repositório — install, config, smoke, uninstall e cleanup passam, o registro congelado é gravado e o render emite o par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
 
 *Animado: a saída real do CLI para `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs` seguida de `render` (re-executado em 2026-11-21). O `dsh` aqui é o fixture roteirizado que vem no repositório, então o ciclo completo run → registro → relatórios é real sem instalação de rede ou host do DSH; um alvo real usa o mesmo comando com `--dsh /caminho/para/dsh`.*
 

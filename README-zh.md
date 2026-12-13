@@ -242,6 +242,8 @@ tests/                     CLI + subprocess specs and the scripted fake dsh
 
 ![dsh-test-kit 动图：对着仓库自带的脚本化 dsh fixture 跑的一次真实测试 —— install、config、smoke、uninstall、cleanup 全部通过，冻结记录写出，render 再产出 Markdown + JUnit 报告](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 CLI 的真实输出：先 `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs`，再 `render`（2026-11-21 复跑）。这里的 `dsh` 是仓库自带的脚本化 fixture，所以完整的 run → 记录 → 报告闭环、不联网、不需要 DSH 宿主都是真的；换真实目标只需把 `--dsh` 指向本机 dsh。*
 
 ```sh

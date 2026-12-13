@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-zh-light.webp" width="100%" alt="dsh-test-kit 配图：一次 npm:dsh-example@1.0.0 测试记录 —— install、config（patchEffective 为 true）、smoke、uninstall、cleanup 全部通过；右侧是冻结 schema 的 dsh-test-drive/v1 记录与 pass 判定">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit 真实工具结果卡片（DeepSeek Harness Web UI）：展开的 bash 调用，显示 dsh-test-kit run 的真实输出——install / config / uninstall / cleanup 全 pass、smoke 按配置跳过、判定 pass 的真实输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：DeepSeek Harness Web UI 中 <code>bash</code> 工具结果卡片的真实渲染——命令 <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> 在本仓目录里真实执行，卡片显示它的真实输出（install / config / uninstall / cleanup 全 pass、smoke 按配置跳过、判定 pass 的真实输出）；test drive 的对象是用 <code>dsh-dev new</code> 生成的 demo-plugin 骨架，<code>--dsh</code> 指向只读宿主 checkout 的真实 DSH CLI。会话由这次真实输出构建成 v4 fixture，经宿主校验后在隔离 <code>DSH_HOME</code> 中渲染，并由 Playwright 截取；命令、选择器、断言与 sha256 记录在仓库根目录的 <code>capture.json</code>。原来的生成式 hero 仍是示意素材，保留在 <code>docs/assets/</code> 供旧链接使用。</sub>
 
 # dsh-test-kit
 

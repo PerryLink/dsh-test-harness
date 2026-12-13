@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-13
+
+### Changed
+
+- Docs: the README image is now a **real tool-result-card screenshot** (`docs/assets/dsh-test-kit-tool-card-2026-12-13.png`), captured from the DeepSeek Harness Web UI after really running `node lib/cli.js run /tmp/cli-card-demo --dsh <dsh-shim> --no-smoke --json <out.json>` in this repository against a demo-plugin skeleton created by `dsh-dev new`, with `--dsh` pointing at the real DSH CLI of the read-only host checkout and `--no-smoke` skipping the boot smoke. The session is a host-validated v4 fixture built from the genuine command output, rendered under an isolated `DSH_HOME` and captured with Playwright; `capture.json` and `screenshots.json` record the command, selectors, assertions and sha256. The generated hero artwork remains available for old links.
+
 ## [0.1.9] - 2026-12-13
 
 ### Fixed

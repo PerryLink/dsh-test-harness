@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-light.webp" width="100%" alt="dsh-test-kit: npm:dsh-example@1.0.0 का एक दर्ज किया गया टेस्ट ड्राइव — install, patchEffective true वाला config, smoke, uninstall और cleanup सभी पास; दाईं ओर फ़्रोज़न dsh-test-drive/v1 रिकॉर्ड और pass वर्डिक्ट">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit वास्तविक टूल-परिणाम कार्ड (DeepSeek Harness Web UI): खुला bash कॉल जो dsh-test-kit run का असली आउटपुट दिखाता है — असली pass वर्डिक्ट आउटपुट, जिसमें install / config / uninstall / cleanup pass हैं और smoke config से छोड़ा गया">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI में <code>bash</code> टूल-परिणाम कार्ड का वास्तविक रेंडर — कमांड <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> इस रिपॉज़िटरी में सचमुच चलाया गया और कार्ड उसका असली आउटपुट दिखाता है (असली pass वर्डिक्ट आउटपुट, जिसमें install / config / uninstall / cleanup pass हैं और smoke config से छोड़ा गया); test drive <code>dsh-dev new</code> से बने demo-plugin ढाँचे पर चलता है, और <code>--dsh</code> read-only host checkout के असली DSH CLI की ओर इशारा करता है। सत्र इसी वास्तविक आउटपुट से बने host-validated v4 fixture के रूप में बनाया गया, अलग <code>DSH_HOME</code> में रेंडर हुआ और Playwright से कैप्चर किया गया; कमांड, सिलेक्टर, assertions और sha256 रिपॉज़िटरी रूट के <code>capture.json</code> में दर्ज हैं। जनरेट किया गया hero अब भी एक illustrative संपत्ति है जो पुराने लिंक के लिए <code>docs/assets/</code> में रखी गई है।</sub>
 
 # dsh-test-kit
 

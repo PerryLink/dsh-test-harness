@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-light.webp" width="100%" alt="dsh-test-kit: um test drive registrado de npm:dsh-example@1.0.0 — install, config com patchEffective true, smoke, uninstall e cleanup passam; o registro congelado dsh-test-drive/v1 e o veredicto pass ficam à direita">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit cartão real de resultado de ferramenta (interface Web do DeepSeek Harness): a chamada bash expandida mostrando a saída real de dsh-test-kit run — a saída real com veredicto pass, install / config / uninstall / cleanup em pass e smoke ignorado pela configuração">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): a interface Web do DeepSeek Harness exibindo o cartão de resultado da ferramenta <code>bash</code> — o comando <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> foi realmente executado neste repositório e o cartão mostra a sua saída genuína (a saída real com veredicto pass, install / config / uninstall / cleanup em pass e smoke ignorado pela configuração); o test drive aponta para um esqueleto demo-plugin criado por <code>dsh-dev new</code>, e <code>--dsh</code> aponta para o CLI real do DSH do checkout de host somente leitura. A sessão foi construída como um fixture v4 validado pelo host a partir dessa saída real, renderizada num <code>DSH_HOME</code> isolado e capturada com Playwright; o comando, os seletores, as asserções e o sha256 estão registrados no <code>capture.json</code> na raiz do repositório. A imagem hero gerada continua a ser um recurso ilustrativo mantido em <code>docs/assets/</code> para links antigos.</sub>
 
 # dsh-test-kit
 

@@ -2,10 +2,9 @@
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-light.webp" width="100%" alt="dsh-test-kit: one recorded test drive of npm:dsh-example@1.0.0 — install, config with patchEffective true, smoke, uninstall and cleanup all pass; the frozen dsh-test-drive/v1 record and the pass verdict are on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit real tool-result card (DeepSeek Harness Web UI): the expanded bash call showing the genuine output of dsh-test-kit run — the genuine verdict pass output with install / config / uninstall / cleanup all pass and smoke skipped by config">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the DeepSeek Harness Web UI rendering the <code>bash</code> tool-result card — the command <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> was really executed in this repository and the card shows its genuine output (the genuine verdict pass output with install / config / uninstall / cleanup all pass and smoke skipped by config); the test drive targets a demo-plugin skeleton created by <code>dsh-dev new</code>, and <code>--dsh</code> points at the real DSH CLI of the read-only host checkout. The session was built as a host-validated v4 fixture from that real output, rendered under an isolated <code>DSH_HOME</code> and captured with Playwright; the command, selectors, assertions and sha256 are recorded in <code>capture.json</code> at the repository root. The generated hero remains an illustrative asset kept under <code>docs/assets/</code> for old links.</sub>
 
 # dsh-test-kit
 

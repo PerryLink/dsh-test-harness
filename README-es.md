@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-hero-en-light.webp" width="100%" alt="dsh-test-kit: una prueba registrada de npm:dsh-example@1.0.0 — install, config con patchEffective true, smoke, uninstall y cleanup pasan; el registro congelado dsh-test-drive/v1 y el veredicto pass están a la derecha">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit tarjeta real de resultado de herramienta (interfaz Web de DeepSeek Harness): la llamada bash expandida mostrando la salida real de dsh-test-kit run — la salida real con veredicto pass, install / config / uninstall / cleanup en pass y smoke omitido por configuración">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz Web de DeepSeek Harness mostrando la tarjeta de resultado de la herramienta <code>bash</code> — el comando <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> se ejecutó de verdad en este repositorio y la tarjeta muestra su salida real (la salida real con veredicto pass, install / config / uninstall / cleanup en pass y smoke omitido por configuración); el test drive apunta a un esqueleto demo-plugin creado por <code>dsh-dev new</code>, y <code>--dsh</code> apunta al CLI real de DSH del checkout de host de solo lectura. La sesión se construyó como un fixture v4 validado por el host a partir de esa salida real, se renderizó bajo un <code>DSH_HOME</code> aislado y se capturó con Playwright; el comando, los selectores, las aserciones y el sha256 están en <code>capture.json</code>, en la raíz del repositorio. La imagen hero generada sigue siendo un recurso ilustrativo conservado en <code>docs/assets/</code> para enlaces antiguos.</sub>
 
 # dsh-test-kit
 

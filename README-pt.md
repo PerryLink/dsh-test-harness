@@ -6,13 +6,13 @@
 
 # dsh-test-kit
 
-Versão atual `0.1.10`.
+Versão atual `0.1.11`.
 
 **Rode a checagem de instalação e arranque de um plugin do DeepSeek Harness fora do DeepSeek Harness.**
 
 *Instalar → provar o patch → arrancar sem credenciais → desinstalar → limpar num `DSH_HOME` descartável, com o registro congelado `dsh-test-drive/v1` e os relatórios Markdown/JUnit como a única saída que conta.*
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -58,8 +58,8 @@ a instalação do perfil descartável.
 
 - **Fonte da verdade:** este repositório. O pacote foi extraído do monorepo
   `dsh-test-drive` para uma árvore autocontida `src/` + `src/core/`.
-- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.10` local;
-  a GitHub Release `v0.1.10` já está publicada. Até a próxima publicação no npm,
+- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.11` local;
+  a GitHub Release `v0.1.11` já está publicada. Até a próxima publicação no npm,
   compile a partir do código ou use a GitHub Action.
 - **Schema:** congelado em `schema: "dsh-test-drive/v1"`. O kit não adiciona
   campos, então scorers e dashboards existentes continuam funcionando.
@@ -78,7 +78,7 @@ a instalação do perfil descartável.
 
 ## Instalação
 
-Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.10`):
+Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.11`):
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -209,7 +209,7 @@ renderizado como sucesso.
 ## GitHub Action
 
 A action mora na raiz do repositório; referencie `@main`, ou fixe a tag publicada
-`v0.1.10` para CI reproduzível:
+`v0.1.11` para CI reproduzível:
 
 ```yaml
 name: test-drive
@@ -340,7 +340,7 @@ CI é a checagem autoritativa de macOS.
   entradas JS são lançadas via `node`.
 - `--dsh npm:<pkg>@<version>` usa `npm exec --package=… -- dsh`; o npm precisa ser
   resolvível como entrada JS (o adaptador localiza o `npm-cli.js`).
-- A GitHub Release `v0.1.10` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
+- A GitHub Release `v0.1.11` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
 
 ## Licença
 
@@ -364,7 +364,7 @@ Apache-2.0. O `zod` empacotado é MIT; veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY
 
 ## Compatibilidade
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado em 2026-12-18)
 - Requisitos de Node e runtime: ver `package.json#engines`
 
 

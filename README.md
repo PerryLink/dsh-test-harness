@@ -8,13 +8,13 @@
 
 # dsh-test-kit
 
-Current version `0.1.10`.
+Current version `0.1.11`.
 
 **Run a DeepSeek Harness plugin's install-and-smoke check outside DeepSeek Harness.**
 
 *Install → patch proof → keyless boot → uninstall → cleanup in a throwaway `DSH_HOME`, with the frozen `dsh-test-drive/v1` record and the Markdown/JUnit reports as the only output that counts.*
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -60,8 +60,8 @@ throwaway profile's install.
 
 - **Source of truth:** this repository. The package was extracted from the
   `dsh-test-drive` monorepo into a self-contained `src/` + `src/core/` tree.
-- **npm:** npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.10`;
-  the GitHub Release `v0.1.10` is published. Until the next npm publish, build
+- **npm:** npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.11`;
+  the GitHub Release `v0.1.11` is published. Until the next npm publish, build
   from source or use the GitHub Action.
 - **Schema:** frozen at `schema: "dsh-test-drive/v1"`. The kit does not add
   fields, so existing scorers and dashboards keep working.
@@ -80,7 +80,7 @@ throwaway profile's install.
 
 ## Install
 
-From npm (npm `latest` is `0.1.0` as of 2026-12-14; the local source is `0.1.10`):
+From npm (npm `latest` is `0.1.0` as of 2026-12-14; the local source is `0.1.11`):
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -210,7 +210,7 @@ rendered as a success.
 ## GitHub Action
 
 The action lives at the repository root; reference `@main`, or pin the released
-tag `v0.1.10` for reproducible CI:
+tag `v0.1.11` for reproducible CI:
 
 ```yaml
 name: test-drive
@@ -346,7 +346,7 @@ authoritative macOS check.
   launched through `node`.
 - `--dsh npm:<pkg>@<version>` uses `npm exec --package=… -- dsh`; npm must be
   resolvable as a JS entry (the adapter locates `npm-cli.js`).
-- The GitHub Release `v0.1.10` is published; npm `latest` is still `0.1.0` as of 2026-12-14.
+- The GitHub Release `v0.1.11` is published; npm `latest` is still `0.1.0` as of 2026-12-14.
 
 ## License
 
@@ -370,7 +370,7 @@ Apache-2.0. The bundled `zod` is MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_N
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`
 
 

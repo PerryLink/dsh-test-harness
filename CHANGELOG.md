@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-18
+
+- Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the README verification stamps; devDependencies/toolchain pins are aligned to 0.3.0-rc.4 (engines.dsh/peers only append >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
+
 ### Fixed
 
 - Docs: refresh the stale npm/publish status in all five READMEs (npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.10`; the GitHub Release `v0.1.10` is published) and add the "current version" line (`0.1.10`). No code/API change.

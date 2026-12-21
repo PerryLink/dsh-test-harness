@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-21
+
+- Package renamed from `@perrylink/dsh-test-kit` to bare `dsh-test-harness`; the CLI binary and repository keep the `dsh-test-kit` name. The old scoped name is deprecated.
+
 ## [0.1.12] - 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

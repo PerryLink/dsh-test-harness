@@ -19,7 +19,7 @@ inputs:
     required: false
     default: '24'
   kit-version:
-    description: 'Published dsh-test-kit version used only when the action checkout does not contain the local kit package.'
+    description: 'Published dsh-test-harness version used only when the action checkout does not contain the local kit package.'
     required: false
     default: 'latest'
   allow-partial:
@@ -67,7 +67,7 @@ runs:
 
         build_local() {
           local dir="$1"
-          echo "Building the local dsh-test-kit package at $dir"
+          echo "Building the local dsh-test-harness package at $dir"
           cd "$dir"
           npm install --no-save --no-package-lock --no-audit --no-fund --ignore-scripts
           npm run build
@@ -75,13 +75,13 @@ runs:
         }
 
         if [ -f "$GITHUB_ACTION_PATH/package.json" ] \
-          && node -e 'process.exit(require(process.argv[1]).name === "dsh-test-kit" ? 0 : 1)' "$GITHUB_ACTION_PATH/package.json"; then
+          && node -e 'process.exit(require(process.argv[1]).name === "dsh-test-harness" ? 0 : 1)' "$GITHUB_ACTION_PATH/package.json"; then
           build_local "$GITHUB_ACTION_PATH"
           exit 0
         fi
-        echo "Installing dsh-test-kit@$KIT_VERSION from npm"
-        npm install --no-save --no-package-lock --no-audit --no-fund "dsh-test-kit@$KIT_VERSION"
-        echo "cli=$GITHUB_WORKSPACE/node_modules/dsh-test-kit/lib/cli.js" >> "$GITHUB_OUTPUT"
+        echo "Installing dsh-test-harness@$KIT_VERSION from npm"
+        npm install --no-save --no-package-lock --no-audit --no-fund "dsh-test-harness@$KIT_VERSION"
+        echo "cli=$GITHUB_WORKSPACE/node_modules/dsh-test-harness/lib/cli.js" >> "$GITHUB_OUTPUT"
 
     - name: Run the isolated test drive
       id: run

@@ -6,7 +6,7 @@
 
 # dsh-test-kit
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **在 DeepSeek Harness 之外，跑通一个插件的安装与冒烟检查。**
 
@@ -44,7 +44,7 @@
 ## 状态
 
 - **事实源：** 本仓库。包从 `dsh-test-drive` monorepo 抽出，成为自包含的 `src/` + `src/core/` 树。
-- **npm：** 截至 2026-12-14，npm `latest` 为 `0.1.0`，滞后于本地 `0.1.11`；GitHub Release `v0.1.11` 已发布。在 npm 再次发布之前，从源码构建或使用 GitHub Action。
+- **npm：** 截至 2026-12-14，npm `latest` 为 `0.1.0`，滞后于本地 `0.1.12`；GitHub Release `v0.1.12` 已发布。在 npm 再次发布之前，从源码构建或使用 GitHub Action。
 - **Schema：** 冻结在 `schema: "dsh-test-drive/v1"`。本 kit 不新增字段，既有打分器与仪表盘继续可用。
 - **macOS：** 已在 GitHub 托管的 CI（`macos-latest`、Node 24）上验证。抽取用机器没有 macOS 硬件，所以本地 macOS 运行是 **BLOCKED**；`macos-latest` Actions job 才是权威的 macOS 结果。
 
@@ -59,7 +59,7 @@
 
 ## 安装
 
-从 npm 安装（截至 2026-12-14，npm `latest` 为 `0.1.0`；本地源码为 `0.1.11`）：
+从 npm 安装（截至 2026-12-14，npm `latest` 为 `0.1.0`；本地源码为 `0.1.12`）：
 
 ```sh
 npm install -g @perrylink/dsh-test-kit
@@ -168,7 +168,7 @@ dsh-test-kit render --input out.json --out-dir reports
 
 ## GitHub Action
 
-Action 位于仓库根目录；引用 `@main`，或钉住已发布的标签 `v0.1.11` 以获得可复现的 CI：
+Action 位于仓库根目录；引用 `@main`，或钉住已发布的标签 `v0.1.12` 以获得可复现的 CI：
 
 ```yaml
 name: test-drive
@@ -277,7 +277,7 @@ node lib/cli.js render --input /tmp/out.json --out-dir /tmp/reports
 - 冒烟阶段默认无凭据；转发模型凭据永远是显式的 `--forward-env` 决定。
 - Windows：适配器拒绝直接 spawn `.cmd`/`.bat`/`.ps1` shim（不经过 shell）。请传 `.exe`，或 JS/ESM 入口（`.js`/`.mjs`/`.cjs`）—— JS 入口会通过 `node` 启动。
 - `--dsh npm:<pkg>@<version>` 使用 `npm exec --package=… -- dsh`；npm 必须能以 JS 入口解析（适配器会定位 `npm-cli.js`）。
-- GitHub Release `v0.1.11` 已发布；截至 2026-12-14，npm `latest` 仍为 `0.1.0`。
+- GitHub Release `v0.1.12` 已发布；截至 2026-12-14，npm `latest` 仍为 `0.1.0`。
 
 ## 许可
 

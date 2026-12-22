@@ -74,7 +74,7 @@ export interface DriveDeps {
   domain: () => Promise<ReportDomainSink>
   /**
    * Producer version recorded in `run.pluginVersion`. Defaults to the engine
-   * version; the CLI passes the `dsh-test-kit` package version.
+   * version; the CLI passes the `dsh-test-harness` package version.
    */
   producerVersion?: string
 }

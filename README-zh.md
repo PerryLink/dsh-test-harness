@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit 真实工具结果卡片（DeepSeek Harness Web UI）：展开的 bash 调用，显示 dsh-test-kit run 的真实输出——install / config / uninstall / cleanup 全 pass、smoke 按配置跳过、判定 pass 的真实输出">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-tool-card-2026-12-13.png" width="100%" alt="dsh-test-harness 真实工具结果卡片（DeepSeek Harness Web UI）：展开的 bash 调用，显示 dsh-test-harness run 的真实输出——install / config / uninstall / cleanup 全 pass、smoke 按配置跳过、判定 pass 的真实输出">
 
 <sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：DeepSeek Harness Web UI 中 <code>bash</code> 工具结果卡片的真实渲染——命令 <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> 在本仓目录里真实执行，卡片显示它的真实输出（install / config / uninstall / cleanup 全 pass、smoke 按配置跳过、判定 pass 的真实输出）；test drive 的对象是用 <code>dsh-dev new</code> 生成的 demo-plugin 骨架，<code>--dsh</code> 指向只读宿主 checkout 的真实 DSH CLI。会话由这次真实输出构建成 v4 fixture，经宿主校验后在隔离 <code>DSH_HOME</code> 中渲染，并由 Playwright 截取；命令、选择器、断言与 sha256 记录在仓库根目录的 <code>capture.json</code>。原来的生成式 hero 仍是示意素材，保留在 <code>docs/assets/</code> 供旧链接使用。</sub>
 
-# dsh-test-kit
+# dsh-test-harness
 
-当前版本 `0.1.13`。
+当前版本 `0.1.14`。
 
 **在 DeepSeek Harness 之外，跑通一个插件的安装与冒烟检查。**
 
@@ -16,13 +16,13 @@
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-[![ci](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml)
+[![ci](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
 
 </div>
 
-`dsh-test-kit` 是抽出来的 `dsh-test-drive` 引擎的独立仓库。它把一个目标装进一次性的 `DSH_HOME` profile，核对 bundle 补丁层是否真的挂上，跑一次无凭据的启动冒烟，卸载包，清理它创建的每一个目录，并写出冻结 schema 的 `dsh-test-drive/v1` JSON 记录以及 Markdown 和 JUnit 报告。
+`dsh-test-harness` 是抽出来的 `dsh-test-drive` 引擎的独立仓库。它把一个目标装进一次性的 `DSH_HOME` profile，核对 bundle 补丁层是否真的挂上，跑一次无凭据的启动冒烟，卸载包，清理它创建的每一个目录，并写出冻结 schema 的 `dsh-test-drive/v1` JSON 记录以及 Markdown 和 JUnit 报告。
 
 本仓库自包含：`src/core/` 就在这里，不需要 monorepo checkout，不 import `@deepseek-ai/*` 运行时，也不需要 DSH 宿主进程。一次 drive 只需要 `dsh` CLI、pnpm，以及为一次性 profile 安装时的网络访问。
 
@@ -35,8 +35,8 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-light.svg" width="100%" alt="dsh-test-kit 结构图：插件目标装进一次性 DSH_HOME，核对 dump-config 里的补丁层，用无凭据的 headless 冒烟真启动一次，然后卸载包并把自有的临时根目录隔离删除；冻结 schema 的 dsh-test-drive/v1 记录驱动 Markdown / JUnit 报告，并给出 pass/fail/partial/unknown 判定">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-light.svg" width="100%" alt="dsh-test-harness 结构图：插件目标装进一次性 DSH_HOME，核对 dump-config 里的补丁层，用无凭据的 headless 冒烟真启动一次，然后卸载包并把自有的临时根目录隔离删除；冻结 schema 的 dsh-test-drive/v1 记录驱动 Markdown / JUnit 报告，并给出 pass/fail/partial/unknown 判定">
 </picture>
 
 *结构：安装 → 证明 → 记录；`verdict` 与退出码都由 `stages[]` 推导，`render` 会重新折叠判定而不是相信记录自己的声明；图内只有真实的阶段名、参数名与文件名，五语共用同一张结构图。*
@@ -44,7 +44,7 @@
 ## 状态
 
 - **事实源：** 本仓库。包从 `dsh-test-drive` monorepo 抽出，成为自包含的 `src/` + `src/core/` 树。
-- **npm：** 截至 2026-12-14，npm `latest` 为 `0.1.0`，滞后于本地 `0.1.13`；GitHub Release `v0.1.13` 已发布。在 npm 再次发布之前，从源码构建或使用 GitHub Action。
+- **npm：** 截至 2026-12-14，npm `latest` 为 `0.1.0`，滞后于本地 `0.1.14`；GitHub Release `v0.1.14` 已发布。在 npm 再次发布之前，从源码构建或使用 GitHub Action。
 - **Schema：** 冻结在 `schema: "dsh-test-drive/v1"`。本 kit 不新增字段，既有打分器与仪表盘继续可用。
 - **macOS：** 已在 GitHub 托管的 CI（`macos-latest`、Node 24）上验证。抽取用机器没有 macOS 硬件，所以本地 macOS 运行是 **BLOCKED**；`macos-latest` Actions job 才是权威的 macOS 结果。
 
@@ -59,18 +59,18 @@
 
 ## 安装
 
-从 npm 安装（截至 2026-12-14，npm `latest` 为 `0.1.0`；本地源码为 `0.1.13`）：
+从 npm 安装（截至 2026-12-14，npm `latest` 为 `0.1.0`；本地源码为 `0.1.14`）：
 
 ```sh
 npm install -g dsh-test-harness
-dsh-test-kit --version
+dsh-test-harness --version
 ```
 
 在那之前，构建这个独立 checkout：
 
 ```sh
-git clone https://github.com/PerryLink/dsh-test-kit.git
-cd dsh-test-kit
+git clone https://github.com/PerryLink/dsh-test-harness.git
+cd dsh-test-harness
 npm ci
 npm run build
 node lib/cli.js --version
@@ -82,17 +82,17 @@ node lib/cli.js --version
 
 ```sh
 # 一个 GitHub ref（插件作者实际发布的 checkout/pack 路径）
-dsh-test-kit run github:owner/repo#<sha> --dsh /path/to/dsh --json out.json
+dsh-test-harness run github:owner/repo#<sha> --dsh /path/to/dsh --json out.json
 
 # 一个已发布的插件
-dsh-test-kit run npm:dsh-score@0.2.28 --dsh /path/to/dsh --json out.json
+dsh-test-harness run npm:dsh-score@0.2.28 --dsh /path/to/dsh --json out.json
 
 # 本地 checkout 或 tarball
-dsh-test-kit run ./my-plugin --json out.json
-dsh-test-kit run ./my-plugin.tgz --json out.json
+dsh-test-harness run ./my-plugin --json out.json
+dsh-test-harness run ./my-plugin.tgz --json out.json
 
 # 从落定的记录生成那一对 CI 报告
-dsh-test-kit render --input out.json --out-dir reports
+dsh-test-harness render --input out.json --out-dir reports
 ```
 
 `render` 写出 `reports/out.md`（PR 评论正文）和 `reports/out.junit.xml`（测试报告器输入），然后打印一行 JSON，包含绝对路径与判定。
@@ -168,7 +168,7 @@ dsh-test-kit render --input out.json --out-dir reports
 
 ## GitHub Action
 
-Action 位于仓库根目录；引用 `@main`，或钉住已发布的标签 `v0.1.13` 以获得可复现的 CI：
+Action 位于仓库根目录；引用 `@main`，或钉住已发布的标签 `v0.1.14` 以获得可复现的 CI：
 
 ```yaml
 name: test-drive
@@ -182,7 +182,7 @@ jobs:
         run: npm install -g @deepseek-ai/dsh@0.2.2-rc.3
       - name: Drive this plugin
         id: drive
-        uses: PerryLink/dsh-test-kit@main
+        uses: PerryLink/dsh-test-harness@main
         with:
           target: github:${{ github.repository }}#${{ github.sha }}
           # Optional: headless-task: 'Reply with exactly: ok'
@@ -237,11 +237,11 @@ lib/cli.js                 built single-file bundle (committed so the Action nee
 tests/                     CLI + subprocess specs and the scripted fake dsh
 ```
 
-依赖方向是单向的：CLI import 引擎，引擎不从 DSH import 任何东西（类型接缝在 `driver.ts`），只有 `subprocess.ts` 会启动进程。正因如此，`dsh-test-kit run` 用朴素的 Node 就能跑起来。
+依赖方向是单向的：CLI import 引擎，引擎不从 DSH import 任何东西（类型接缝在 `driver.ts`），只有 `subprocess.ts` 会启动进程。正因如此，`dsh-test-harness run` 用朴素的 Node 就能跑起来。
 
 ## 开发
 
-![dsh-test-kit 动图：对着仓库自带的脚本化 dsh fixture 跑的一次真实测试 —— install、config、smoke、uninstall、cleanup 全部通过，冻结记录写出，render 再产出 Markdown + JUnit 报告](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
+![dsh-test-harness 动图：对着仓库自带的脚本化 dsh fixture 跑的一次真实测试 —— install、config、smoke、uninstall、cleanup 全部通过，冻结记录写出，render 再产出 Markdown + JUnit 报告](https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-demo.gif)
 
 *示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
 
@@ -277,7 +277,7 @@ node lib/cli.js render --input /tmp/out.json --out-dir /tmp/reports
 - 冒烟阶段默认无凭据；转发模型凭据永远是显式的 `--forward-env` 决定。
 - Windows：适配器拒绝直接 spawn `.cmd`/`.bat`/`.ps1` shim（不经过 shell）。请传 `.exe`，或 JS/ESM 入口（`.js`/`.mjs`/`.cjs`）—— JS 入口会通过 `node` 启动。
 - `--dsh npm:<pkg>@<version>` 使用 `npm exec --package=… -- dsh`；npm 必须能以 JS 入口解析（适配器会定位 `npm-cli.js`）。
-- GitHub Release `v0.1.13` 已发布；截至 2026-12-14，npm `latest` 仍为 `0.1.0`。
+- GitHub Release `v0.1.14` 已发布；截至 2026-12-14，npm `latest` 仍为 `0.1.0`。
 
 ## 许可
 

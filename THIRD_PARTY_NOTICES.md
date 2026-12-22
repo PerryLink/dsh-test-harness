@@ -1,6 +1,6 @@
-# Third-party notices — dsh-test-kit
+# Third-party notices — dsh-test-harness
 
-`dsh-test-kit` is Apache-2.0. Its source is derived from the `dsh-test-drive`
+`dsh-test-harness` is Apache-2.0. Its source is derived from the `dsh-test-drive`
 engine (same author, Apache-2.0).
 
 ## Bundled at build time

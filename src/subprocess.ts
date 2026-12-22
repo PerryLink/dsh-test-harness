@@ -1,5 +1,5 @@
 /**
- * Local subprocess adapter for the standalone `dsh-test-kit` CLI.
+ * Local subprocess adapter for the standalone `dsh-test-harness` CLI.
  *
  * The drive engine was written against the DSH `ctx.subprocess` service. This
  * module implements the same structural seam with `node:child_process`, so the
@@ -15,7 +15,7 @@
  *   requested grace period (on Windows the whole process tree is killed with
  *   `taskkill /T`).
  *
- * @module dsh-test-kit/subprocess
+ * @module dsh-test-harness/subprocess
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -102,13 +102,13 @@ export function executableCandidates(
  * @returns the resolved absolute path.
  */
 export async function resolveExecutable(command: string, env: NodeJS.ProcessEnv = process.env): Promise<string> {
-  if (command.length === 0) throw new Error('dsh-test-kit: empty executable name')
+  if (command.length === 0) throw new Error('dsh-test-harness: empty executable name')
   const hasSeparator = command.includes('/') || command.includes('\\')
   if (isAbsolute(command)) {
-    if (!isFile(command)) throw new Error(`dsh-test-kit: executable not found at ${command}`)
+    if (!isFile(command)) throw new Error(`dsh-test-harness: executable not found at ${command}`)
     return command
   }
-  if (hasSeparator) throw new Error(`dsh-test-kit: relative executable paths are not supported (got ${JSON.stringify(command)}); use an absolute path or a bare PATH name`)
+  if (hasSeparator) throw new Error(`dsh-test-harness: relative executable paths are not supported (got ${JSON.stringify(command)}); use an absolute path or a bare PATH name`)
   for (const candidate of executableCandidates(command, env, process.platform)) {
     if (!isFile(candidate)) continue
     try {
@@ -118,7 +118,7 @@ export async function resolveExecutable(command: string, env: NodeJS.ProcessEnv 
     }
     return candidate
   }
-  throw new Error(`dsh-test-kit: executable "${command}" was not found on PATH`)
+  throw new Error(`dsh-test-harness: executable "${command}" was not found on PATH`)
 }
 
 /** Tail-bounded collector with offset reads (only offset 0 is used by the engine). */
@@ -218,9 +218,9 @@ export class NodeSubprocessService implements DriverSubprocessService {
 
   spawn(spec: DriverSpawnSpec): DriverSubprocessHandle {
     const [head, ...tail] = spec.argv
-    if (head === undefined) throw new Error('dsh-test-kit: empty argv')
+    if (head === undefined) throw new Error('dsh-test-harness: empty argv')
     if (process.platform === 'win32' && /\.(?:cmd|bat|ps1)$/iu.test(head)) {
-      throw new Error(`dsh-test-kit: cannot spawn the Windows shim ${head} without a shell; pass the JS entry (node <path>) or install the CLI so a .exe/JS entry is resolved`)
+      throw new Error(`dsh-test-harness: cannot spawn the Windows shim ${head} without a shell; pass the JS entry (node <path>) or install the CLI so a .exe/JS entry is resolved`)
     }
     const [program, args] = spawnArgv(head, tail)
     const env = { ...scrubbedParentEnv(this.baseEnv), ...spec.env }
@@ -278,7 +278,7 @@ export function npmExecArgv(packageSpec: string): string[] {
   const npm = candidates[0]
   if (npm === undefined) {
     // POSIX can spawn the npm shim directly; Windows cannot, so fail loudly.
-    if (process.platform === 'win32') throw new Error('dsh-test-kit: cannot locate npm-cli.js for --dsh npm:<spec>; pass an absolute dsh path instead')
+    if (process.platform === 'win32') throw new Error('dsh-test-harness: cannot locate npm-cli.js for --dsh npm:<spec>; pass an absolute dsh path instead')
     return ['npm', 'exec', '--yes', '--package', packageSpec, '--', 'dsh']
   }
   return [process.execPath, npm, 'exec', '--yes', '--package', packageSpec, '--', 'dsh']

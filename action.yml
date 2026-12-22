@@ -1,4 +1,4 @@
-name: 'dsh-test-kit smoke'
+name: 'dsh-test-harness smoke'
 description: 'Drive a DeepSeek Harness plugin target through an isolated install/patch/boot/uninstall loop outside DSH and emit Markdown + JUnit reports. Fails on fail/partial/unknown verdicts — placeholder or unknown JSON is never treated as success.'
 author: 'PerryLink'
 
@@ -57,7 +57,7 @@ runs:
       run: |
         set -euo pipefail
         # The standalone repository ships a prebuilt lib/cli.js at the action
-        # root, so `uses: PerryLink/dsh-test-kit@<ref>` needs no build. If the
+        # root, so `uses: PerryLink/dsh-test-harness@<ref>` needs no build. If the
         # bundle is missing (a source checkout), build it here; otherwise fall
         # back to the published npm package.
         if [ -f "$GITHUB_ACTION_PATH/lib/cli.js" ]; then
@@ -93,7 +93,7 @@ runs:
         DSH_SPEC: ${{ inputs.dsh }}
       run: |
         set +e
-        out="$RUNNER_TEMP/dsh-test-kit"
+        out="$RUNNER_TEMP/dsh-test-harness"
         mkdir -p "$out"
         args=(run "$TARGET" --dsh "$DSH_SPEC" --json "$out/result.json" --no-fail)
         if [ -n "$HEADLESS_TASK" ]; then
@@ -107,7 +107,7 @@ runs:
         # No record means the drive never ran (missing dsh, bad target, ...):
         # fail loudly instead of rendering a placeholder.
         if [ ! -f "$out/result.json" ]; then
-          echo "::error::dsh-test-kit produced no result record (exit $code)"
+          echo "::error::dsh-test-harness produced no result record (exit $code)"
           exit "$code"
         fi
         echo "result=$out/result.json" >> "$GITHUB_OUTPUT"
@@ -120,7 +120,7 @@ runs:
         RESULT: ${{ steps.run.outputs.result }}
       run: |
         set -euo pipefail
-        out="$RUNNER_TEMP/dsh-test-kit/reports"
+        out="$RUNNER_TEMP/dsh-test-harness/reports"
         rendered="$(node "$KIT_CLI" render --input "$RESULT" --out-dir "$out")"
         echo "$rendered"
         node -e '
@@ -139,22 +139,22 @@ runs:
         set -euo pipefail
         case "$VERDICT" in
           pass)
-            echo "::notice::dsh-test-kit verdict: pass"
+            echo "::notice::dsh-test-harness verdict: pass"
             ;;
           partial)
             if [ "$ALLOW_PARTIAL" = "true" ]; then
-              echo "::warning::dsh-test-kit verdict: partial (allowed by allow-partial)"
+              echo "::warning::dsh-test-harness verdict: partial (allowed by allow-partial)"
             else
-              echo "::error::dsh-test-kit verdict: partial — the install passed but the patch/smoke/uninstall did not fully verify"
+              echo "::error::dsh-test-harness verdict: partial — the install passed but the patch/smoke/uninstall did not fully verify"
               exit 1
             fi
             ;;
           fail|unknown)
-            echo "::error::dsh-test-kit verdict: $VERDICT"
+            echo "::error::dsh-test-harness verdict: $VERDICT"
             exit 1
             ;;
           *)
-            echo "::error::dsh-test-kit produced no usable verdict (got '${VERDICT:-<empty>}')"
+            echo "::error::dsh-test-harness produced no usable verdict (got '${VERDICT:-<empty>}')"
             exit 1
             ;;
         esac

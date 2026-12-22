@@ -4,7 +4,7 @@
 
 Please report security issues privately through GitHub private vulnerability reporting:
 
-https://github.com/PerryLink/dsh-test-kit/security/advisories/new
+https://github.com/PerryLink/dsh-test-harness/security/advisories/new
 
 Please do not open a public issue for a security vulnerability. Include the affected version or commit, a minimal reproduction, and the steps needed to verify the issue. Redact tokens, credentials, personal data, and other sensitive details from logs and screenshots before sharing.
 

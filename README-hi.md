@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit वास्तविक टूल-परिणाम कार्ड (DeepSeek Harness Web UI): खुला bash कॉल जो dsh-test-kit run का असली आउटपुट दिखाता है — असली pass वर्डिक्ट आउटपुट, जिसमें install / config / uninstall / cleanup pass हैं और smoke config से छोड़ा गया">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-tool-card-2026-12-13.png" width="100%" alt="dsh-test-harness वास्तविक टूल-परिणाम कार्ड (DeepSeek Harness Web UI): खुला bash कॉल जो dsh-test-harness run का असली आउटपुट दिखाता है — असली pass वर्डिक्ट आउटपुट, जिसमें install / config / uninstall / cleanup pass हैं और smoke config से छोड़ा गया">
 
 <sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI में <code>bash</code> टूल-परिणाम कार्ड का वास्तविक रेंडर — कमांड <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> इस रिपॉज़िटरी में सचमुच चलाया गया और कार्ड उसका असली आउटपुट दिखाता है (असली pass वर्डिक्ट आउटपुट, जिसमें install / config / uninstall / cleanup pass हैं और smoke config से छोड़ा गया); test drive <code>dsh-dev new</code> से बने demo-plugin ढाँचे पर चलता है, और <code>--dsh</code> read-only host checkout के असली DSH CLI की ओर इशारा करता है। सत्र इसी वास्तविक आउटपुट से बने host-validated v4 fixture के रूप में बनाया गया, अलग <code>DSH_HOME</code> में रेंडर हुआ और Playwright से कैप्चर किया गया; कमांड, सिलेक्टर, assertions और sha256 रिपॉज़िटरी रूट के <code>capture.json</code> में दर्ज हैं। जनरेट किया गया hero अब भी एक illustrative संपत्ति है जो पुराने लिंक के लिए <code>docs/assets/</code> में रखी गई है।</sub>
 
-# dsh-test-kit
+# dsh-test-harness
 
-वर्तमान संस्करण `0.1.13`।
+वर्तमान संस्करण `0.1.14`।
 
 **DeepSeek Harness के बाहर किसी प्लगइन की इंस्टॉल-और-स्मोक जाँच चलाएँ।**
 
@@ -16,13 +16,13 @@
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-[![ci](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml)
+[![ci](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
 
 </div>
 
-`dsh-test-kit`, निकाले गए `dsh-test-drive` इंजन का स्वतंत्र घर है।
+`dsh-test-harness`, निकाले गए `dsh-test-drive` इंजन का स्वतंत्र घर है।
 यह किसी लक्ष्य को थ्रोअवे `DSH_HOME` प्रोफ़ाइल में इंस्टॉल करता है, जाँचता है कि
 बंडल पैच लेयर वास्तव में माउंट हुई या नहीं, बिना क्रेडेंशियल के एक बूट स्मोक
 चलाता है, पैकेज अनइंस्टॉल करता है, अपने बनाए हर डायरेक्टरी को साफ़ करता है, और
@@ -48,8 +48,8 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-light.svg" width="100%" alt="dsh-test-kit संरचना: एक प्लगइन लक्ष्य थ्रोअवे DSH_HOME में इंस्टॉल होता है, dump-config की पैच लेयर जाँची जाती है, बिना क्रेडेंशियल वाला headless स्मोक उसे बूट करता है, फिर पैकेज हटाया जाता है और अपनी टेम्प रूट को क्वारंटीन किया जाता है; फ़्रोज़न dsh-test-drive/v1 रिकॉर्ड Markdown/JUnit रिपोर्ट और pass/fail/partial/unknown वर्डिक्ट को चलाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-light.svg" width="100%" alt="dsh-test-harness संरचना: एक प्लगइन लक्ष्य थ्रोअवे DSH_HOME में इंस्टॉल होता है, dump-config की पैच लेयर जाँची जाती है, बिना क्रेडेंशियल वाला headless स्मोक उसे बूट करता है, फिर पैकेज हटाया जाता है और अपनी टेम्प रूट को क्वारंटीन किया जाता है; फ़्रोज़न dsh-test-drive/v1 रिकॉर्ड Markdown/JUnit रिपोर्ट और pass/fail/partial/unknown वर्डिक्ट को चलाता है">
 </picture>
 
 *संरचना: इंस्टॉल → प्रमाण → रिकॉर्ड; `verdict` और एग्ज़िट कोड `stages[]` से निकलते हैं, `render` रिकॉर्ड के अपने दावे पर भरोसा करने के बजाय वर्डिक्ट फिर से मोड़ता है, और डायग्राम के अंदर के लेबल असली स्टेज, फ़्लैग और फ़ाइल नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -58,8 +58,8 @@
 
 - **सत्य का स्रोत:** यही रिपॉज़िटरी। पैकेज `dsh-test-drive` monorepo से निकालकर
   स्वयं-निहित `src/` + `src/core/` ट्री बनाया गया है।
-- **npm:** 2026-12-14 तक npm `latest` `0.1.0` है, जो स्थानीय `0.1.13` से पीछे है;
-  GitHub Release `v0.1.13` प्रकाशित है। अगली npm पब्लिश तक सोर्स से बिल्ड करें या
+- **npm:** 2026-12-14 तक npm `latest` `0.1.0` है, जो स्थानीय `0.1.14` से पीछे है;
+  GitHub Release `v0.1.14` प्रकाशित है। अगली npm पब्लिश तक सोर्स से बिल्ड करें या
   GitHub Action इस्तेमाल करें।
 - **Schema:** `schema: "dsh-test-drive/v1"` पर फ़्रोज़न। किट कोई फ़ील्ड नहीं जोड़ता,
   इसलिए मौजूदा स्कोरर और डैशबोर्ड चलते रहते हैं।
@@ -78,18 +78,18 @@
 
 ## इंस्टॉल
 
-npm से (2026-12-14 तक npm `latest` `0.1.0` है; स्थानीय सोर्स `0.1.13`):
+npm से (2026-12-14 तक npm `latest` `0.1.0` है; स्थानीय सोर्स `0.1.14`):
 
 ```sh
 npm install -g dsh-test-harness
-dsh-test-kit --version
+dsh-test-harness --version
 ```
 
 तब तक स्वतंत्र checkout बिल्ड करें:
 
 ```sh
-git clone https://github.com/PerryLink/dsh-test-kit.git
-cd dsh-test-kit
+git clone https://github.com/PerryLink/dsh-test-harness.git
+cd dsh-test-harness
 npm ci
 npm run build
 node lib/cli.js --version
@@ -102,17 +102,17 @@ node lib/cli.js --version
 
 ```sh
 # एक GitHub ref (वह checkout/pack रास्ता जो प्लगइन लेखक असल में भेजते हैं)
-dsh-test-kit run github:owner/repo#<sha> --dsh /path/to/dsh --json out.json
+dsh-test-harness run github:owner/repo#<sha> --dsh /path/to/dsh --json out.json
 
 # एक प्रकाशित प्लगइन
-dsh-test-kit run npm:dsh-score@0.2.28 --dsh /path/to/dsh --json out.json
+dsh-test-harness run npm:dsh-score@0.2.28 --dsh /path/to/dsh --json out.json
 
 # स्थानीय checkout या tarball
-dsh-test-kit run ./my-plugin --json out.json
-dsh-test-kit run ./my-plugin.tgz --json out.json
+dsh-test-harness run ./my-plugin --json out.json
+dsh-test-harness run ./my-plugin.tgz --json out.json
 
 # सेटल हुए रिकॉर्ड से CI रिपोर्ट की जोड़ी बनाएँ
-dsh-test-kit render --input out.json --out-dir reports
+dsh-test-harness render --input out.json --out-dir reports
 ```
 
 `render` `reports/out.md` (PR कमेंट बॉडी) और `reports/out.junit.xml` (टेस्ट
@@ -207,7 +207,7 @@ Placeholder JSON जैसे `{"note":"replace this step"}` **अस्वी�
 ## GitHub Action
 
 Action रिपॉज़िटरी की जड़ में है; `@main` रेफ़र करें, या दोहराने योग्य CI के लिए
-प्रकाशित टैग `v0.1.13` पिन करें:
+प्रकाशित टैग `v0.1.14` पिन करें:
 
 ```yaml
 name: test-drive
@@ -221,7 +221,7 @@ jobs:
         run: npm install -g @deepseek-ai/dsh@0.2.2-rc.3
       - name: Drive this plugin
         id: drive
-        uses: PerryLink/dsh-test-kit@main
+        uses: PerryLink/dsh-test-harness@main
         with:
           target: github:${{ github.repository }}#${{ github.sha }}
           # Optional: headless-task: 'Reply with exactly: ok'
@@ -289,11 +289,11 @@ tests/                     CLI + subprocess specs and the scripted fake dsh
 
 डिपेंडेंसी की दिशा एकतरफ़ा है: CLI इंजन इम्पोर्ट करता है, इंजन DSH से कुछ नहीं
 इम्पोर्ट करता (टाइप-सीम `driver.ts` में हैं), और सिर्फ़ `subprocess.ts` प्रोसेस
-शुरू करता है। इसी वजह से `dsh-test-kit run` सादे Node से चल पड़ता है।
+शुरू करता है। इसी वजह से `dsh-test-harness run` सादे Node से चल पड़ता है।
 
 ## विकास
 
-![dsh-test-kit: रिपॉज़िटरी में शामिल स्क्रिप्टेड dsh फ़िक्स्चर के साथ एक असली टेस्ट ड्राइव — install, config, smoke, uninstall और cleanup सभी पास, फ़्रोज़न रिकॉर्ड लिखा गया, और render ने Markdown + JUnit की जोड़ी बनाई](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
+![dsh-test-harness: रिपॉज़िटरी में शामिल स्क्रिप्टेड dsh फ़िक्स्चर के साथ एक असली टेस्ट ड्राइव — install, config, smoke, uninstall और cleanup सभी पास, फ़्रोज़न रिकॉर्ड लिखा गया, और render ने Markdown + JUnit की जोड़ी बनाई](https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-demo.gif)
 
 *इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
 
@@ -341,7 +341,7 @@ macOS की आधिकारिक जाँच है।
   लॉन्च होती हैं।
 - `--dsh npm:<pkg>@<version>` `npm exec --package=… -- dsh` इस्तेमाल करता है; npm को
   JS एंट्री के रूप में मिलना चाहिए (अडैप्टर `npm-cli.js` ढूँढता है)।
-- GitHub Release `v0.1.13` प्रकाशित है; 2026-12-14 तक npm `latest` अब भी `0.1.0` है।
+- GitHub Release `v0.1.14` प्रकाशित है; 2026-12-14 तक npm `latest` अब भी `0.1.0` है।
 
 ## लाइसेंस
 

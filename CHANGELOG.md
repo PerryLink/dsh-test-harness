@@ -1,6 +1,10 @@
-# Changelog — dsh-test-kit
+# Changelog — dsh-test-harness
 
 ## [Unreleased]
+
+## [0.1.14] - 2026-12-22
+
+- Repository, README brand and CLI binary renamed from `dsh-test-kit` to `dsh-test-harness`; the npm package has been `dsh-test-harness` since 0.1.13. Invoke the CLI as `dsh-test-harness`.
 
 ## [0.1.13] - 2026-12-21
 

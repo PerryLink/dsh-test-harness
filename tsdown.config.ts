@@ -1,5 +1,5 @@
 /**
- * Build face for `dsh-test-kit`: one self-contained ESM CLI entry.
+ * Build face for `dsh-test-harness`: one self-contained ESM CLI entry.
  *
  * The shared engine lives in this repository's `src/core/`; tsdown bundles
  * those relative imports into `lib/`, so the published package starts with

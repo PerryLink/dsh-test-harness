@@ -1,5 +1,5 @@
 /**
- * `dsh-test-kit` — standalone install-and-smoke test drives for DeepSeek
+ * `dsh-test-harness` — standalone install-and-smoke test drives for DeepSeek
  * Harness plugins, usable from any CI without a running DSH instance.
  *
  * Two commands:
@@ -12,7 +12,7 @@
  * seam is the local subprocess adapter (`./subprocess.ts`), so this CLI starts
  * with plain Node and never imports `@deepseek-ai/*` at runtime.
  *
- * @module dsh-test-kit/cli
+ * @module dsh-test-harness/cli
  */
 
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -114,7 +114,7 @@ function parseRun(argv: string[]): RunOptions {
   let target: string | undefined
   let headlessTask: string | undefined
   let dsh: string | undefined
-  let json = join(process.cwd(), 'dsh-test-kit-result.json')
+  let json = join(process.cwd(), 'dsh-test-harness-result.json')
   let profileName: string | undefined
   let timeout: number | undefined
   let installTimeout: number | undefined
@@ -248,7 +248,7 @@ function parseRun(argv: string[]): RunOptions {
         break
       }
       default:
-        throw new UsageError(`unknown option ${JSON.stringify(name)} (see dsh-test-kit run --help)`)
+        throw new UsageError(`unknown option ${JSON.stringify(name)} (see dsh-test-harness run --help)`)
     }
   }
 
@@ -322,7 +322,7 @@ function buildConfig(options: RunOptions, dsh: { dshBin?: string }): ReturnType<
 function printSummary(result: DriveResult, jsonPath: string): void {
   const { stages } = result
   const stage = (name: string, status: string): string => `${name}=${status}`
-  note(`dsh-test-kit: ${result.target.spec} (${result.target.kind})`)
+  note(`dsh-test-harness: ${result.target.spec} (${result.target.kind})`)
   note(`  verdict: ${result.verdict} — ${result.verdictReason}`)
   note(`  stages: ${[
     stage('install', stages.install.status),
@@ -339,7 +339,7 @@ async function commandRun(argv: string[]): Promise<number> {
   const options = parseRun(argv)
   const dsh = await resolveDsh(options.dsh)
   const config = buildConfig(options, dsh)
-  const log = (line: string): void => note(`[dsh-test-kit] ${line}`)
+  const log = (line: string): void => note(`[dsh-test-harness] ${line}`)
   const controller = new AbortController()
   const onSignal = (): void => controller.abort()
   process.once('SIGINT', onSignal)
@@ -418,7 +418,7 @@ function parseRender(argv: string[]): RenderOptions {
       outDir = parsed.value
       i = parsed.next
     } else if (token.startsWith('--')) {
-      throw new UsageError(`unknown option ${JSON.stringify(token)} (see dsh-test-kit render --help)`)
+      throw new UsageError(`unknown option ${JSON.stringify(token)} (see dsh-test-harness render --help)`)
     } else {
       if (input !== undefined) throw new UsageError('render accepts exactly one --input')
       input = token
@@ -466,7 +466,7 @@ async function commandRender(argv: string[]): Promise<number> {
           + `: ${stageReason}`,
       }
       exitCode = failed.length > 0 ? EXIT.fail : exitCodeFor(stageVerdict, false)
-      note(`dsh-test-kit: record verdict "pass" contradicts its stages (${failed.join(', ') || stageReason}); rendering ${effectiveVerdict} and exiting ${exitCode}`)
+      note(`dsh-test-harness: record verdict "pass" contradicts its stages (${failed.join(', ') || stageReason}); rendering ${effectiveVerdict} and exiting ${exitCode}`)
     }
     markdown = renderDriveResult(settled)
     junit = renderDriveJUnitXml(settled)
@@ -505,7 +505,7 @@ async function commandRender(argv: string[]): Promise<number> {
   writeFileSync(markdownPath, markdown, 'utf8')
   writeFileSync(junitPath, junit, 'utf8')
   process.stdout.write(`${JSON.stringify({ schema: RESULT_SCHEMA, kind, verdict, markdown: markdownPath, junit: junitPath })}\n`)
-  note(`dsh-test-kit: rendered ${kind} (${verdict}) → ${markdownPath} + ${junitPath}`)
+  note(`dsh-test-harness: rendered ${kind} (${verdict}) → ${markdownPath} + ${junitPath}`)
   return exitCode
 }
 
@@ -523,16 +523,16 @@ function failedStageNames(result: DriveResult): string[] {
 }
 
 /** Help text. */
-const HELP = `dsh-test-kit ${KIT_VERSION} (engine ${ENGINE_VERSION})
+const HELP = `dsh-test-harness ${KIT_VERSION} (engine ${ENGINE_VERSION})
 
 Run an isolated install-and-smoke test drive for a DeepSeek Harness plugin
 target and emit a frozen-schema JSON record plus Markdown/JUnit CI reports.
 The drive uses a throwaway DSH_HOME; the host profile is never read or written.
 
 USAGE
-  dsh-test-kit run <target> [options]
-  dsh-test-kit render --input <result.json> [--out-dir <dir>]
-  dsh-test-kit --version
+  dsh-test-harness run <target> [options]
+  dsh-test-harness render --input <result.json> [--out-dir <dir>]
+  dsh-test-harness --version
 
 TARGETS
   github:owner/repo#<sha>       GitHub source (pnpm/dsh resolves the ref)
@@ -546,7 +546,7 @@ RUN OPTIONS
   --no-smoke                    skip the boot-smoke stage
   --dsh <spec>                  dsh executable path, bare command, or npm:pkg@ver
                                 (default: DSH_BIN or "dsh" on PATH)
-  --json <path|->               record path (default ./dsh-test-kit-result.json;
+  --json <path|->               record path (default ./dsh-test-harness-result.json;
                                 "-" writes the full record to stdout)
   --profile <name>              throwaway profile template (default headless)
   --timeout <ms>                set every stage timeout
@@ -600,14 +600,14 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
     throw new UsageError(`unknown command ${JSON.stringify(command)} (expected run or render)`)
   } catch (error) {
     if (error instanceof UsageError) {
-      note(`dsh-test-kit: ${error.message}`)
+      note(`dsh-test-harness: ${error.message}`)
       return EXIT.usage
     }
     if (error instanceof InputError) {
-      note(`dsh-test-kit: ${error.message}`)
+      note(`dsh-test-harness: ${error.message}`)
       return EXIT.badInput
     }
-    note(`dsh-test-kit: ${error instanceof Error ? error.stack ?? error.message : String(error)}`)
+    note(`dsh-test-harness: ${error instanceof Error ? error.stack ?? error.message : String(error)}`)
     return EXIT.software
   }
 }
@@ -629,7 +629,7 @@ if (invokedDirectly()) {
   process.exitCode = code
 }
 
-// Library surface: importing `dsh-test-kit` must not run the CLI (the
+// Library surface: importing `dsh-test-harness` must not run the CLI (the
 // direct-invocation guard above stays false), while CI code gets the frozen
 // schema and the report renderers without spawning a process.
 export {

@@ -4,7 +4,7 @@
  * tree termination. These are the only process facts the kit relies on when it
  * runs outside DSH.
  *
- * @module dsh-test-kit/test/subprocess
+ * @module dsh-test-harness/test/subprocess
  */
 
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -22,7 +22,7 @@ import {
 const roots: string[] = []
 
 function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-test-kit-subprocess-'))
+  const dir = mkdtempSync(join(tmpdir(), 'dsh-test-harness-subprocess-'))
   roots.push(dir)
   return dir
 }

@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-tool-card-2026-12-13.png" width="100%" alt="dsh-test-kit cartão real de resultado de ferramenta (interface Web do DeepSeek Harness): a chamada bash expandida mostrando a saída real de dsh-test-kit run — a saída real com veredicto pass, install / config / uninstall / cleanup em pass e smoke ignorado pela configuração">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-tool-card-2026-12-13.png" width="100%" alt="dsh-test-harness cartão real de resultado de ferramenta (interface Web do DeepSeek Harness): a chamada bash expandida mostrando a saída real de dsh-test-harness run — a saída real com veredicto pass, install / config / uninstall / cleanup em pass e smoke ignorado pela configuração">
 
 <sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): a interface Web do DeepSeek Harness exibindo o cartão de resultado da ferramenta <code>bash</code> — o comando <code>node lib/cli.js run /tmp/cli-card-demo --dsh &lt;dsh-shim&gt; --no-smoke --json &lt;out.json&gt;</code> foi realmente executado neste repositório e o cartão mostra a sua saída genuína (a saída real com veredicto pass, install / config / uninstall / cleanup em pass e smoke ignorado pela configuração); o test drive aponta para um esqueleto demo-plugin criado por <code>dsh-dev new</code>, e <code>--dsh</code> aponta para o CLI real do DSH do checkout de host somente leitura. A sessão foi construída como um fixture v4 validado pelo host a partir dessa saída real, renderizada num <code>DSH_HOME</code> isolado e capturada com Playwright; o comando, os seletores, as asserções e o sha256 estão registrados no <code>capture.json</code> na raiz do repositório. A imagem hero gerada continua a ser um recurso ilustrativo mantido em <code>docs/assets/</code> para links antigos.</sub>
 
-# dsh-test-kit
+# dsh-test-harness
 
-Versão atual `0.1.13`.
+Versão atual `0.1.14`.
 
 **Rode a checagem de instalação e arranque de um plugin do DeepSeek Harness fora do DeepSeek Harness.**
 
@@ -16,13 +16,13 @@ Versão atual `0.1.13`.
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
-[![ci](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-kit/actions/workflows/ci.yml)
+[![ci](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
 
 </div>
 
-O `dsh-test-kit` é o lar independente do motor `dsh-test-drive` extraído.
+O `dsh-test-harness` é o lar independente do motor `dsh-test-drive` extraído.
 Ele instala um alvo num perfil `DSH_HOME` descartável, verifica que a camada de
 patch do bundle realmente montou, executa um smoke de boot sem credenciais,
 desinstala o pacote, limpa cada diretório que possui e grava o registro JSON
@@ -48,8 +48,8 @@ a instalação do perfil descartável.
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-flow-v5-light.svg" width="100%" alt="estrutura do dsh-test-kit: um alvo de plugin é instalado num DSH_HOME descartável, a camada de patch do dump-config é verificada, um smoke headless sem credenciais o inicia, o pacote é removido e a raiz temporária própria é colocada em quarentena; o registro congelado dsh-test-drive/v1 alimenta os relatórios Markdown/JUnit e o veredicto pass/fail/partial/unknown">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-flow-v5-light.svg" width="100%" alt="estrutura do dsh-test-harness: um alvo de plugin é instalado num DSH_HOME descartável, a camada de patch do dump-config é verificada, um smoke headless sem credenciais o inicia, o pacote é removido e a raiz temporária própria é colocada em quarentena; o registro congelado dsh-test-drive/v1 alimenta os relatórios Markdown/JUnit e o veredicto pass/fail/partial/unknown">
 </picture>
 
 *Estrutura: instalar → provar → registrar; `verdict` e o código de saída derivam de `stages[]`, o `render` refaz o veredicto em vez de confiar na declaração do próprio registro, e os rótulos dentro do diagrama são os nomes reais de fases, flags e arquivos, então a mesma imagem serve aos cinco idiomas.*
@@ -58,8 +58,8 @@ a instalação do perfil descartável.
 
 - **Fonte da verdade:** este repositório. O pacote foi extraído do monorepo
   `dsh-test-drive` para uma árvore autocontida `src/` + `src/core/`.
-- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.13` local;
-  a GitHub Release `v0.1.13` já está publicada. Até a próxima publicação no npm,
+- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.14` local;
+  a GitHub Release `v0.1.14` já está publicada. Até a próxima publicação no npm,
   compile a partir do código ou use a GitHub Action.
 - **Schema:** congelado em `schema: "dsh-test-drive/v1"`. O kit não adiciona
   campos, então scorers e dashboards existentes continuam funcionando.
@@ -78,18 +78,18 @@ a instalação do perfil descartável.
 
 ## Instalação
 
-Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.13`):
+Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.14`):
 
 ```sh
 npm install -g dsh-test-harness
-dsh-test-kit --version
+dsh-test-harness --version
 ```
 
 Até lá, compile o checkout independente:
 
 ```sh
-git clone https://github.com/PerryLink/dsh-test-kit.git
-cd dsh-test-kit
+git clone https://github.com/PerryLink/dsh-test-harness.git
+cd dsh-test-harness
 npm ci
 npm run build
 node lib/cli.js --version
@@ -102,17 +102,17 @@ falha se o zod for externalizado ou se a string de schema congelada faltar.
 
 ```sh
 # Um ref do GitHub (o caminho checkout/pack que os autores de plugins realmente publicam)
-dsh-test-kit run github:owner/repo#<sha> --dsh /caminho/para/dsh --json out.json
+dsh-test-harness run github:owner/repo#<sha> --dsh /caminho/para/dsh --json out.json
 
 # Um plugin publicado
-dsh-test-kit run npm:dsh-score@0.2.28 --dsh /caminho/para/dsh --json out.json
+dsh-test-harness run npm:dsh-score@0.2.28 --dsh /caminho/para/dsh --json out.json
 
 # Um checkout local ou um tarball
-dsh-test-kit run ./my-plugin --json out.json
-dsh-test-kit run ./my-plugin.tgz --json out.json
+dsh-test-harness run ./my-plugin --json out.json
+dsh-test-harness run ./my-plugin.tgz --json out.json
 
 # Renderize o par de relatórios de CI a partir do registro assentado
-dsh-test-kit render --input out.json --out-dir reports
+dsh-test-harness render --input out.json --out-dir reports
 ```
 
 O `render` grava `reports/out.md` (corpo do comentário de PR) e
@@ -209,7 +209,7 @@ renderizado como sucesso.
 ## GitHub Action
 
 A action mora na raiz do repositório; referencie `@main`, ou fixe a tag publicada
-`v0.1.13` para CI reproduzível:
+`v0.1.14` para CI reproduzível:
 
 ```yaml
 name: test-drive
@@ -223,7 +223,7 @@ jobs:
         run: npm install -g @deepseek-ai/dsh@0.2.2-rc.3
       - name: Drive this plugin
         id: drive
-        uses: PerryLink/dsh-test-kit@main
+        uses: PerryLink/dsh-test-harness@main
         with:
           target: github:${{ github.repository }}#${{ github.sha }}
           # Optional: headless-task: 'Reply with exactly: ok'
@@ -290,11 +290,11 @@ tests/                     CLI + subprocess specs and the scripted fake dsh
 
 A direção das dependências é única: o CLI importa o motor, o motor não importa
 nada do DSH (as costuras de tipo vivem em `driver.ts`) e só o `subprocess.ts`
-inicia processos. É isso que torna o `dsh-test-kit run` iniciável com Node puro.
+inicia processos. É isso que torna o `dsh-test-harness run` iniciável com Node puro.
 
 ## Desenvolvimento
 
-![dsh-test-kit: uma mockup ilustrativo (saída real renderizada) de test drive contra o fixture dsh roteirizado que vem no repositório — install, config, smoke, uninstall e cleanup passam, o registro congelado é gravado e o render emite o par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-kit/main/docs/assets/dsh-test-kit-demo.gif)
+![dsh-test-harness: uma mockup ilustrativo (saída real renderizada) de test drive contra o fixture dsh roteirizado que vem no repositório — install, config, smoke, uninstall e cleanup passam, o registro congelado é gravado e o render emite o par Markdown + JUnit](https://raw.githubusercontent.com/PerryLink/dsh-test-harness/main/docs/assets/dsh-test-harness-demo.gif)
 
 *Animado: a saída real do CLI para `node lib/cli.js run npm:dsh-example@1.0.0 --dsh tests/fixtures/fake-dsh.mjs` seguida de `render` (re-executado em 2026-11-21). O `dsh` aqui é o fixture roteirizado que vem no repositório, então o ciclo completo run → registro → relatórios é real sem instalação de rede ou host do DSH; um alvo real usa o mesmo comando com `--dsh /caminho/para/dsh`.*
 
@@ -340,7 +340,7 @@ CI é a checagem autoritativa de macOS.
   entradas JS são lançadas via `node`.
 - `--dsh npm:<pkg>@<version>` usa `npm exec --package=… -- dsh`; o npm precisa ser
   resolvível como entrada JS (o adaptador localiza o `npm-cli.js`).
-- A GitHub Release `v0.1.13` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
+- A GitHub Release `v0.1.14` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
 
 ## Licença
 

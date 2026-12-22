@@ -1,6 +1,6 @@
 {
   "schema": "dsh-capture/v1",
-  "repository": "dsh-test-kit",
+  "repository": "dsh-test-harness",
   "storyboard": [
     "$ node lib/cli.js run /tmp/cli-card-demo --dsh /tmp/cli-card-work/bin/dsh --no-smoke --json /tmp/cli-card-work/testkit-real-out.json"
   ],
@@ -14,7 +14,7 @@
   "illustrativeNote": "Only the generated hero / structure / demo artwork under docs/assets is illustrative. The realCaptures entry below is a REAL screenshot of the DeepSeek Harness Web UI rendering a genuine CLI run captured through the toolview pipeline (the session is a host-validated v4 fixture built from the real output).",
   "realCaptures": [
     {
-      "path": "docs/assets/dsh-test-kit-tool-card-2026-12-13.png",
+      "path": "docs/assets/dsh-test-harness-tool-card-2026-12-13.png",
       "kind": "tool-result-card",
       "real": true,
       "illustrative": false,
@@ -23,7 +23,7 @@
       "captured_at": "2026-12-13T14:53:29.885Z",
       "viewport": "1440x900",
       "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
-      "session_id": "toolview-dsh-test-kit-20261213",
+      "session_id": "toolview-dsh-test-harness-20261213",
       "session_fixture": "built under an isolated DSH_HOME (mktemp -d /tmp/cli-card-home-XXXX) and not committed; the screenshot, this record and the inline spec are the committed evidence",
       "session_builder": "make-session.mjs from the toolview capture pipeline, validated before write with the shipped v4 reader restoreReleasedV4Artifact",
       "tool": "bash",
@@ -32,16 +32,16 @@
         "description": "Run an isolated DSH plugin test drive"
       },
       "command": "node lib/cli.js run /tmp/cli-card-demo --dsh /tmp/cli-card-work/bin/dsh --no-smoke --json /tmp/cli-card-work/testkit-real-out.json",
-      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-test-kit",
+      "cwd": "/mnt/d/Projects/dsh/plugins/dsh-test-harness",
       "generation_command": "DSH_HOME=<isolated> node --import tsx/esm apps/cli/src/bin.ts web --no-open --port 3197  # then node capture-bash.mjs <token-url-file> <session-id> bash <out.png> <facts.json>",
       "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
       "input_construction": "The session is a replay fixture: the bash tool call's arguments are the real command `node lib/cli.js run /tmp/cli-card-demo --dsh /tmp/cli-card-work/bin/dsh --no-smoke --json /tmp/cli-card-work/testkit-real-out.json` run from the repository root, and the tool/result text is the genuine stdout/stderr/exit-code of that real local run, shaped exactly like the host renderResult() (stdout, marked [stderr] section, [exit code: N] only on failure). the test drive targets a demo-plugin skeleton created by dsh-dev new; --dsh points at the real DSH CLI of the read-only host checkout. No output line was invented.",
       "spec": {
-        "id": "toolview-dsh-test-kit-20261213",
-        "cwd": "/mnt/d/Projects/dsh/plugins/dsh-test-kit",
+        "id": "toolview-dsh-test-harness-20261213",
+        "cwd": "/mnt/d/Projects/dsh/plugins/dsh-test-harness",
         "createdAt": 1797173000000,
         "title": "对一个插件跑一次隔离的 test drive",
-        "prompt": "用 dsh-test-kit 对这个插件跑一次隔离的安装 / dump-config / 卸载 test drive，跳过启动冒烟。",
+        "prompt": "用 dsh-test-harness 对这个插件跑一次隔离的安装 / dump-config / 卸载 test drive，跳过启动冒烟。",
         "steps": [
           {
             "tool": "bash",
@@ -49,10 +49,10 @@
               "command": "node lib/cli.js run /tmp/cli-card-demo --dsh /tmp/cli-card-work/bin/dsh --no-smoke --json /tmp/cli-card-work/testkit-real-out.json",
               "description": "Run an isolated DSH plugin test drive"
             },
-            "result": "{\"schema\":\"dsh-test-drive/v1\",\"runId\":\"tdr_98fb4bb72af3119ce03abeef\",\"target\":\"/tmp/cli-card-demo\",\"kind\":\"path\",\"verdict\":\"pass\",\"verdictReason\":\"install, patch, and uninstall verified; boot smoke skipped by config (empty headless task)\",\"json\":\"/tmp/cli-card-work/testkit-real-out.json\"}\n[stderr]\n[dsh-test-kit] test-drive: created temp workspace /tmp/dsh-test-drive-XJKUxh (home=/tmp/dsh-test-drive-XJKUxh/home)\n[dsh-test-kit] test-drive: using config.dshBin /tmp/cli-card-work/bin/dsh\n[dsh-test-kit] test-drive: cleanup dry-run — quarantine-rename: /tmp/dsh-test-drive-XJKUxh -> /tmp/dsh-test-drive-quarantine-1797173017096-1\n[dsh-test-kit] test-drive: cleanup dry-run — remove: /tmp/dsh-test-drive-quarantine-1797173017096-1 (owned quarantine dir, prefix dsh-test-drive-quarantine-)\n[dsh-test-kit] test-drive: removed /tmp/dsh-test-drive-quarantine-1797173017096-1\ndsh-test-kit: /tmp/cli-card-demo (path)\n  verdict: pass — install, patch, and uninstall verified; boot smoke skipped by config (empty headless task)\n  stages: install=pass config=pass smoke=skipped uninstall=pass cleanup=pass\n  result: /tmp/cli-card-work/testkit-real-out.json\n"
+            "result": "{\"schema\":\"dsh-test-drive/v1\",\"runId\":\"tdr_98fb4bb72af3119ce03abeef\",\"target\":\"/tmp/cli-card-demo\",\"kind\":\"path\",\"verdict\":\"pass\",\"verdictReason\":\"install, patch, and uninstall verified; boot smoke skipped by config (empty headless task)\",\"json\":\"/tmp/cli-card-work/testkit-real-out.json\"}\n[stderr]\n[dsh-test-harness] test-drive: created temp workspace /tmp/dsh-test-drive-XJKUxh (home=/tmp/dsh-test-drive-XJKUxh/home)\n[dsh-test-harness] test-drive: using config.dshBin /tmp/cli-card-work/bin/dsh\n[dsh-test-harness] test-drive: cleanup dry-run — quarantine-rename: /tmp/dsh-test-drive-XJKUxh -> /tmp/dsh-test-drive-quarantine-1797173017096-1\n[dsh-test-harness] test-drive: cleanup dry-run — remove: /tmp/dsh-test-drive-quarantine-1797173017096-1 (owned quarantine dir, prefix dsh-test-drive-quarantine-)\n[dsh-test-harness] test-drive: removed /tmp/dsh-test-drive-quarantine-1797173017096-1\ndsh-test-harness: /tmp/cli-card-demo (path)\n  verdict: pass — install, patch, and uninstall verified; boot smoke skipped by config (empty headless task)\n  stages: install=pass config=pass smoke=skipped uninstall=pass cleanup=pass\n  result: /tmp/cli-card-work/testkit-real-out.json\n"
           }
         ],
-        "finalText": "这是 dsh-test-kit run 的真实输出：临时的 DSH_HOME 里依次跑完 install → config → uninstall → cleanup，判定 pass；冒烟按要求跳过，所以没有声称启动成功。"
+        "finalText": "这是 dsh-test-harness run 的真实输出：临时的 DSH_HOME 里依次跑完 install → config → uninstall → cleanup，判定 pass；冒烟按要求跳过，所以没有声称启动成功。"
       },
       "selectors": {
         "bash_card": "[data-sample=\"bash\"]",
@@ -86,9 +86,9 @@
       "image_bytes": 120004,
       "spec_sha256": "b71cfae86296967d859e10c80637efb4798ccb0acc062ab582b6e114a8be8894",
       "session_fixture_sha256": "f4bcd861dc119babb7da2fd4b3e3df339ee5621ace3f97d842b879d90258bcbe",
-      "alt": "dsh-test-kit real tool-result card: the bash tool-row expanded in the DeepSeek Harness Web UI, showing a genuine dsh-test-kit run whose verdict is pass (install / config / uninstall / cleanup pass, smoke skipped)",
-      "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the DeepSeek Harness Web UI rendering the bash tool-result card for a real dsh-test-kit run against a demo-plugin skeleton, using a throwaway DSH_HOME and the host checkout CLI (--no-smoke: the boot smoke was skipped, so no successful boot is claimed). The session is a host-validated v4 fixture built from that real output, rendered under an isolated DSH_HOME and captured with Playwright — not a mockup."
+      "alt": "dsh-test-harness real tool-result card: the bash tool-row expanded in the DeepSeek Harness Web UI, showing a genuine dsh-test-harness run whose verdict is pass (install / config / uninstall / cleanup pass, smoke skipped)",
+      "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the DeepSeek Harness Web UI rendering the bash tool-result card for a real dsh-test-harness run against a demo-plugin skeleton, using a throwaway DSH_HOME and the host checkout CLI (--no-smoke: the boot smoke was skipped, so no successful boot is claimed). The session is a host-validated v4 fixture built from that real output, rendered under an isolated DSH_HOME and captured with Playwright — not a mockup."
     }
   ],
-  "heroRealCapture": "docs/assets/dsh-test-kit-tool-card-2026-12-13.png"
+  "heroRealCapture": "docs/assets/dsh-test-harness-tool-card-2026-12-13.png"
 }

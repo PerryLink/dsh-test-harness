@@ -1,9 +1,9 @@
 /**
- * `dsh-test-kit` CLI contract: the frozen result schema, verdict folding,
+ * `dsh-test-harness` CLI contract: the frozen result schema, verdict folding,
  * report rendering, placeholder rejection, and a full run → render loop
  * through the REAL local subprocess adapter and a scripted `dsh` CLI.
  *
- * @module dsh-test-kit/test/cli
+ * @module dsh-test-harness/test/cli
  */
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -24,7 +24,7 @@ const FAKE_DSH = fileURLToPath(new URL('./fixtures/fake-dsh.mjs', import.meta.ur
 const roots: string[] = []
 
 function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'dsh-test-kit-cli-'))
+  const dir = mkdtempSync(join(tmpdir(), 'dsh-test-harness-cli-'))
   roots.push(dir)
   return dir
 }

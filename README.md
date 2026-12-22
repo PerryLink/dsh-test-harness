@@ -8,7 +8,7 @@
 
 # dsh-test-harness
 
-Current version `0.1.14`.
+Current version `0.1.15`.
 
 **Run a DeepSeek Harness plugin's install-and-smoke check outside DeepSeek Harness.**
 
@@ -64,8 +64,8 @@ throwaway profile's install.
 
 - **Source of truth:** this repository. The package was extracted from the
   `dsh-test-drive` monorepo into a self-contained `src/` + `src/core/` tree.
-- **npm:** npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.14`;
-  the GitHub Release `v0.1.14` is published. Until the next npm publish, build
+- **npm:** npm `latest` is `0.1.0` as of 2026-12-14, behind the local `0.1.15`;
+  the GitHub Release `v0.1.15` is published. Until the next npm publish, build
   from source or use the GitHub Action.
 - **Schema:** frozen at `schema: "dsh-test-drive/v1"`. The kit does not add
   fields, so existing scorers and dashboards keep working.
@@ -84,7 +84,7 @@ throwaway profile's install.
 
 ## Install
 
-From npm (npm `latest` is `0.1.0` as of 2026-12-14; the local source is `0.1.14`):
+From npm (npm `latest` is `0.1.0` as of 2026-12-14; the local source is `0.1.15`):
 
 ```sh
 npm install -g dsh-test-harness
@@ -214,7 +214,7 @@ rendered as a success.
 ## GitHub Action
 
 The action lives at the repository root; reference `@main`, or pin the released
-tag `v0.1.14` for reproducible CI:
+tag `v0.1.15` for reproducible CI:
 
 ```yaml
 name: test-drive
@@ -350,7 +350,7 @@ authoritative macOS check.
   launched through `node`.
 - `--dsh npm:<pkg>@<version>` uses `npm exec --package=… -- dsh`; npm must be
   resolvable as a JS entry (the adapter locates `npm-cli.js`).
-- The GitHub Release `v0.1.14` is published; npm `latest` is still `0.1.0` as of 2026-12-14.
+- The GitHub Release `v0.1.15` is published; npm `latest` is still `0.1.0` as of 2026-12-14.
 
 ## License
 

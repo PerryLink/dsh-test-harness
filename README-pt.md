@@ -6,7 +6,7 @@
 
 # dsh-test-harness
 
-Versão atual `0.1.14`.
+Versão atual `0.1.15`.
 
 **Rode a checagem de instalação e arranque de um plugin do DeepSeek Harness fora do DeepSeek Harness.**
 
@@ -62,8 +62,8 @@ a instalação do perfil descartável.
 
 - **Fonte da verdade:** este repositório. O pacote foi extraído do monorepo
   `dsh-test-drive` para uma árvore autocontida `src/` + `src/core/`.
-- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.14` local;
-  a GitHub Release `v0.1.14` já está publicada. Até a próxima publicação no npm,
+- **npm:** o `latest` do npm é `0.1.0` em 2026-12-14, atrás do `0.1.15` local;
+  a GitHub Release `v0.1.15` já está publicada. Até a próxima publicação no npm,
   compile a partir do código ou use a GitHub Action.
 - **Schema:** congelado em `schema: "dsh-test-drive/v1"`. O kit não adiciona
   campos, então scorers e dashboards existentes continuam funcionando.
@@ -82,7 +82,7 @@ a instalação do perfil descartável.
 
 ## Instalação
 
-Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.14`):
+Do npm (o `latest` do npm é `0.1.0` em 2026-12-14; o código local é `0.1.15`):
 
 ```sh
 npm install -g dsh-test-harness
@@ -213,7 +213,7 @@ renderizado como sucesso.
 ## GitHub Action
 
 A action mora na raiz do repositório; referencie `@main`, ou fixe a tag publicada
-`v0.1.14` para CI reproduzível:
+`v0.1.15` para CI reproduzível:
 
 ```yaml
 name: test-drive
@@ -344,7 +344,7 @@ CI é a checagem autoritativa de macOS.
   entradas JS são lançadas via `node`.
 - `--dsh npm:<pkg>@<version>` usa `npm exec --package=… -- dsh`; o npm precisa ser
   resolvível como entrada JS (o adaptador localiza o `npm-cli.js`).
-- A GitHub Release `v0.1.14` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
+- A GitHub Release `v0.1.15` já está publicada; o `latest` do npm continua `0.1.0` em 2026-12-14.
 
 ## Licença
 

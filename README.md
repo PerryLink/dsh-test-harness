@@ -56,6 +56,10 @@ throwaway profile's install.
 
 *Structure: install → prove → record; `verdict` and the exit code are derived from `stages[]`, `render` re-folds the verdict instead of trusting the record's own claim, and the token labels inside the diagram are the real stage, flag and file names, so the same picture serves all five languages.*
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**334**（2026-12-21 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-test-harness)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## Status
 
 - **Source of truth:** this repository. The package was extracted from the

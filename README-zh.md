@@ -41,6 +41,10 @@
 
 *结构：安装 → 证明 → 记录；`verdict` 与退出码都由 `stages[]` 推导，`render` 会重新折叠判定而不是相信记录自己的声明；图内只有真实的阶段名、参数名与文件名，五语共用同一张结构图。*
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**334**（2026-12-21 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-test-harness)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 状态
 
 - **事实源：** 本仓库。包从 `dsh-test-drive` monorepo 抽出，成为自包含的 `src/` + `src/core/` 树。

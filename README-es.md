@@ -54,6 +54,10 @@ acceso de red para la instalación del perfil desechable.
 
 *Estructura: instalar → probar → registrar; `verdict` y el código de salida se derivan de `stages[]`, `render` vuelve a plegar el veredicto en vez de fiarse de la afirmación del propio registro, y las etiquetas dentro del diagrama son los nombres reales de fases, flags y ficheros, así que la misma imagen sirve para los cinco idiomas.*
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **334** (2026-12-21 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-test-harness); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Estado
 
 - **Fuente de verdad:** este repositorio. El paquete se extrajo del monorepo

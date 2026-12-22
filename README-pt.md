@@ -54,6 +54,10 @@ a instalação do perfil descartável.
 
 *Estrutura: instalar → provar → registrar; `verdict` e o código de saída derivam de `stages[]`, o `render` refaz o veredicto em vez de confiar na declaração do próprio registro, e os rótulos dentro do diagrama são os nomes reais de fases, flags e arquivos, então a mesma imagem serve aos cinco idiomas.*
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **334** (2026-12-21 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-test-harness); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Status
 
 - **Fonte da verdade:** este repositório. O pacote foi extraído do monorepo

@@ -8,13 +8,13 @@
 
 # dsh-test-harness
 
-Current version `0.1.15`.
+Current version `0.1.16`.
 
 **Run a DeepSeek Harness plugin's install-and-smoke check outside DeepSeek Harness.**
 
 *Install → patch proof → keyless boot → uninstall → cleanup in a throwaway `DSH_HOME`, with the frozen `dsh-test-drive/v1` record and the Markdown/JUnit reports as the only output that counts.*
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Last verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -374,7 +374,7 @@ Apache-2.0. The bundled `zod` is MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_N
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
+- DeepSeek Harness：`dsh-v0.4.0-alpha.1`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`
 
 

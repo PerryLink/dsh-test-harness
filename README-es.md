@@ -6,13 +6,13 @@
 
 # dsh-test-harness
 
-Versión actual `0.1.15`.
+Versión actual `0.1.16`.
 
 **Ejecuta la comprobación de instalación y arranque de un plugin de DeepSeek Harness fuera de DeepSeek Harness.**
 
 *Instalar → probar el parche → arrancar sin credenciales → desinstalar → limpiar en un `DSH_HOME` desechable, con el registro congelado `dsh-test-drive/v1` y los informes Markdown/JUnit como única salida que cuenta.*
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificación: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -370,7 +370,7 @@ Apache-2.0. El `zod` empaquetado es MIT; ver [THIRD_PARTY_NOTICES.md](THIRD_PART
 
 ## Compatibilidad
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado el 2026-12-18)
+- DeepSeek Harness: `dsh-v0.4.0-alpha.1` (verificado el 2026-12-18)
 - Requisitos de Node y runtime: ver `package.json#engines`
 
 

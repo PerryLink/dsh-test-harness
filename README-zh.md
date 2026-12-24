@@ -6,13 +6,13 @@
 
 # dsh-test-harness
 
-当前版本 `0.1.15`。
+当前版本 `0.1.16`。
 
 **在 DeepSeek Harness 之外，跑通一个插件的安装与冒烟检查。**
 
 *一次性 `DSH_HOME` 里走完：安装 → 补丁生效证明 → 无凭据真启动 → 卸载 → 清理；最终只有冻结 schema 的 `dsh-test-drive/v1` 记录和 Markdown / JUnit 报告算数。*
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.0-alpha.1`（2026-12-24）。
 
 [English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -305,7 +305,7 @@ Apache-2.0。内联的 `zod` 是 MIT；见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.4`（2026-12-18 验证）
+- DeepSeek Harness：`dsh-v0.4.0-alpha.1`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`
 
 

@@ -28,7 +28,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "docs/assets/*",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "README-en.md"
   ],
   "keywords": [
     "dsh",
@@ -41,7 +42,8 @@
     "compatibility-matrix",
     "ci",
     "junit",
-    "github-action"
+    "github-action",
+    "perrylink"
   ],
   "engines": {
     "node": ">=24.9.0 <25",

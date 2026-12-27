@@ -14,7 +14,7 @@ Current version `0.1.16`.
 
 *Install → patch proof → keyless boot → uninstall → cleanup in a throwaway `DSH_HOME`, with the frozen `dsh-test-drive/v1` record and the Markdown/JUnit reports as the only output that counts.*
 
-Last verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
+Last verified on DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
 
 [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -59,6 +59,11 @@ throwaway profile's install.
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**334**（2026-12-21 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-test-harness)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-test-harness 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## Status
 
@@ -374,7 +379,7 @@ Apache-2.0. The bundled `zod` is MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_N
 
 ## 兼容性
 
-- DeepSeek Harness：`dsh-v0.4.0-alpha.1`（2026-12-18 验证）
+- DeepSeek Harness：`dsh-v0.4.0-rc.1`（2026-12-18 验证）
 - Node 与运行时要求：见 `package.json#engines`
 
 
@@ -486,3 +491,7 @@ Apache-2.0. The bundled `zod` is MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_N
 | **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
 
 </details>
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。

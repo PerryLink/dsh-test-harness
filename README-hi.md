@@ -12,7 +12,7 @@
 
 *एक थ्रोअवे `DSH_HOME` में इंस्टॉल → पैच का प्रमाण → बिना क्रेडेंशियल बूट → अनइंस्टॉल → क्लीनअप, और अंत में केवल फ़्रोज़न `dsh-test-drive/v1` रिकॉर्ड तथा Markdown/JUnit रिपोर्ट ही मायने रखती हैं।*
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -369,7 +369,7 @@ Apache-2.0। बंडल किया गया `zod` MIT है; देखे
 
 ## संगतता
 
-- DeepSeek Harness: `dsh-v0.4.0-alpha.1` (2026-12-18 को सत्यापित)
+- DeepSeek Harness: `dsh-v0.4.0-rc.1` (2026-12-18 को सत्यापित)
 - Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें
 
 

@@ -12,7 +12,7 @@ Versão atual `0.1.16`.
 
 *Instalar → provar o patch → arrancar sem credenciais → desinstalar → limpar num `DSH_HOME` descartável, com o registro congelado `dsh-test-drive/v1` e os relatórios Markdown/JUnit como a única saída que conta.*
 
-Última verificação: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
+Última verificação: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
 
 [English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -368,7 +368,7 @@ Apache-2.0. O `zod` empacotado é MIT; veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY
 
 ## Compatibilidade
 
-- DeepSeek Harness: `dsh-v0.4.0-alpha.1` (verificado em 2026-12-18)
+- DeepSeek Harness: `dsh-v0.4.0-rc.1` (verificado em 2026-12-18)
 - Requisitos de Node e runtime: ver `package.json#engines`
 
 

@@ -6,7 +6,7 @@
 
 # dsh-test-harness
 
-वर्तमान संस्करण `0.1.18`।
+वर्तमान संस्करण `0.1.19`।
 
 **DeepSeek Harness के बाहर किसी प्लगइन की इंस्टॉल-और-स्मोक जाँच चलाएँ।**
 
@@ -14,7 +14,7 @@
 
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
 
-[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README-zh.md) · [繁體中文](README-zh-TW.md) · [Français](README-fr.md) · [Русский](README-ru.md) · [Español](README-es.md) · [Português](README-pt.md) · [Deutsch](README-de.md) · [日本語](README-ja.md) · [हिन्दी](README-hi.md)
 
 [![ci](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)

@@ -1,6 +1,6 @@
 {
   "name": "dsh-test-harness",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "description": "Standalone install-and-smoke test drives for DeepSeek Harness plugins: run a target in a throwaway DSH_HOME, assert the bundle patch and boot, and emit a frozen-schema JSON record plus Markdown/JUnit CI reports — no DSH runtime required to start.",
   "repository": {
     "type": "git",
@@ -29,7 +29,16 @@
     "LICENSE",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
-    "README-en.md"
+    "README-en.md",
+    "README-zh.md",
+    "README-zh-TW.md",
+    "README-fr.md",
+    "README-ru.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-de.md",
+    "README-ja.md",
+    "README-hi.md"
   ],
   "keywords": [
     "dsh",

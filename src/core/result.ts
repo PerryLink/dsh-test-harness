@@ -128,6 +128,10 @@ export const RunMetaSchema = z.object({
   durationMs: z.number().finite(),
   /** `dsh --version` of the CLI that ran the stages ('' when unknown). */
   harnessVersion: z.string(),
+  /** Optional vendored Cordis version reported by the host (e.g. `4.3.0`). */
+  cordisVersion: z.string().min(1).optional(),
+  /** Optional host git commit hash when known (e.g. `a27af8b`). */
+  harnessCommit: z.string().min(1).optional(),
   /** dsh-test-drive's own version. */
   pluginVersion: z.string().min(1),
   /** Runner platform (`process.platform`). */

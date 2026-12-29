@@ -6,7 +6,7 @@
 
 # dsh-test-harness
 
-Versión actual `0.1.16`.
+Versión actual `0.1.18`.
 
 **Ejecuta la comprobación de instalación y arranque de un plugin de DeepSeek Harness fuera de DeepSeek Harness.**
 

@@ -6,7 +6,7 @@
 
 # dsh-test-harness
 
-当前版本 `0.1.16`。
+当前版本 `0.1.18`。
 
 **在 DeepSeek Harness 之外，跑通一个插件的安装与冒烟检查。**
 

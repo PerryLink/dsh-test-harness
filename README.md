@@ -8,7 +8,7 @@
 
 # dsh-test-harness
 
-Current version `0.1.16`.
+Current version `0.1.18`.
 
 **Run a DeepSeek Harness plugin's install-and-smoke check outside DeepSeek Harness.**
 

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-29
+
+- feat(schema): allow optional `runMeta.cordisVersion` and `runMeta.harnessCommit` to record DSH 0.4.0-rc.1 host provenance while keeping `dsh-test-drive/v1`.
+- docs: refresh the current-version stamps in the README editions to `0.1.18`.
+
 ## [0.1.17] - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

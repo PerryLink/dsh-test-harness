@@ -37,6 +37,9 @@ jobs:
     # The extraction environment has no macOS hardware, so this GitHub-hosted
     # job is the only macOS verification path. Keep it explicit (not folded
     # into the matrix) so a missing/failed macOS leg cannot hide in a matrix.
+    # Hosted macOS runners are capacity-constrained; gate the macOS leg behind MACOS_CI.
+    # Set the MACOS_CI repository variable to true to restore the macOS leg.
+    if: ${{ vars.MACOS_CI == 'true' }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

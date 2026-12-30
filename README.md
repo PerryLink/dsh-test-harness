@@ -14,13 +14,13 @@ Current version `0.1.19`.
 
 *Install → patch proof → keyless boot → uninstall → cleanup in a throwaway `DSH_HOME`, with the frozen `dsh-test-drive/v1` record and the Markdown/JUnit reports as the only output that counts.*
 
-Last verified on DeepSeek Harness `dsh-v0.4.0-rc.1` (2026-12-24).
+Last verified on DeepSeek Harness `dsh-v0.4.1-alpha.1` (2026-12-29).
 
 [English](README.md) · [简体中文](README-zh.md) · [繁體中文](README-zh-TW.md) · [Français](README-fr.md) · [Русский](README-ru.md) · [Español](README-es.md) · [Português](README-pt.md) · [Deutsch](README-de.md) · [日本語](README-ja.md) · [हिन्दी](README-hi.md)
 
 [![ci](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PerryLink/dsh-test-harness/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+[![node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#requirements)
 
 </div>
 
@@ -61,9 +61,9 @@ throwaway profile's install.
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### First command to try
 
-> 使用 dsh-test-harness 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run `dsh-test-harness run npm:dsh-score --dsh /path/to/dsh --json out.json` in your terminal to execute an isolated install-and-smoke check outside your real `~/.dsh`.
 
 ## Status
 
@@ -82,8 +82,8 @@ throwaway profile's install.
 
 | Requirement | Notes |
 |---|---|
-| Node.js | `^22.19.0` or `>=24.9.0` |
-| `dsh` CLI | any 0.2.x build that provides `plugin add` and `--dump-config`; pass `--dsh <path>` or put `dsh` on `PATH` |
+| Node.js | `^24.22.3 \|\| >=26.13.1` |
+| `dsh` CLI | any `0.4.0-rc.1` / `0.4.1-alpha.1` (or legacy `0.2.x`/`0.3.x`) build providing `plugin add` and `--dump-config`; pass `--dsh <path>` or put `dsh` on `PATH` |
 | Network | only for the throwaway profile's pnpm install |
 | pnpm | the `dsh plugin` manager uses its own pnpm; a working registry is required |
 
